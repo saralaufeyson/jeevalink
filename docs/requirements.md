@@ -1,9 +1,9 @@
-# BloodRoute — Stage 1: Understand
+# JeevaLink — Stage 1: Understand
 
 Status: proposed baseline, not yet validated with users or external research.
 
 ## Problem
-Emergency blood requests may require staff or families to contact multiple potential donors manually without knowing their availability. BloodRoute demonstrates a coordinated, location-aware dispatch workflow.
+Emergency blood requests may require staff or families to contact multiple potential donors manually without knowing their availability. JeevaLink demonstrates a coordinated, location-aware dispatch workflow.
 
 ## Users
 - Hospital/blood bank coordinator (simulated): creates requests, monitors responses, confirms screening and collection.

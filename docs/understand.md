@@ -8,7 +8,7 @@ Research date: 5 December 2026. Scope: a solo hackathon simulation in Bengaluru;
 
 **Verified:** WHO recommends organized voluntary unpaid donation, donor management, infection screening and compatibility testing. Recruiting a willing donor alone cannot establish safe, usable blood. See [WHO blood safety and availability](https://www.who.int/news-room/fact-sheets/detail/blood-safety-and-availability/).
 
-| Existing approach | Verified capability / limitation | Implication for BloodRoute (inference) |
+| Existing approach | Verified capability / limitation | Implication for JeevaLink (inference) |
 | --- | --- | --- |
 | eRaktKosh | Its [official overview](https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/about.cnt) describes donor management, inventory, screening workflows and alerts. Its [FAQ](https://eraktkosh.mohfw.gov.in/BLDAHIMS/bloodbank/eraktkoshfaq.cnt) tells users to check stock update dates or LIVE status. | Do not claim donor alerts or location search are novel. Inventory freshness must be considered; this research did not measure stale records or establish missing dispatch features. |
 | Friends2Support donor directory | Its [disclaimer](https://www.friends2support.org/inner/news/disclaimer.aspx) describes users contacting listed donors and disclaims responsibility for donor willingness. | A listing does not guarantee current willingness. Explicit availability and tracked responses are useful prototype features. Do not scrape or reuse its donor records. |

@@ -1,4 +1,4 @@
-# BloodRoute — Agent instructions
+# JeevaLink — Agent instructions
 
 ## Goal
 Build a small, runnable emergency blood donor coordination prototype. Optimize for simplicity, correctness, reproducibility and clear evidence of Codex-assisted engineering.
