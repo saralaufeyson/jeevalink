@@ -1,0 +1,6 @@
+import MapPlaceholder from '../components/MapPlaceholder'
+import Icon from '../components/Icon'
+
+export default function RequestDetail() {
+  return <><a className="text-link back-link" href="?view=coordinator">← Back to workspace</a><section className="page-intro compact"><div><p className="eyebrow">Request detail layout</p><h1>Every step, <span>clearly in view.</span></h1><p className="intro-copy">No request is selected. These are placeholders, not live request values.</p></div></section><div className="workspace-grid"><MapPlaceholder /><section className="card request-panel"><span className="eyebrow">Request overview</span><h2>Waiting for request data</h2><dl className="request-fields"><div><dt>Facility</dt><dd>Not loaded</dd></div><div><dt>Blood group / units</dt><dd>Not loaded</dd></div><div><dt>Volunteer responses</dt><dd>Not loaded</dd></div><div><dt>Collected units</dt><dd>Not loaded</dd></div></dl><button className="button secondary" disabled>Request actions unavailable</button><p className="empty-description">No request, screening or collection record exists in this shell.</p></section></div><section className="card activity-placeholder"><span className="icon-tile muted"><Icon name="clock" /></span><div><h2>Activity will appear here</h2><p>The timeline is not connected. No activity or scheduler execution is reported.</p></div></section></>
+}

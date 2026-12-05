@@ -2,6 +2,8 @@
 
 ## Operator-confirmed model settings
 
+Stage 4 Build / M1 operator-confirmed setting: **GPT-6.1** (operator label “gpt 6.1”; no subvariant asserted for this session), **Low reasoning effort**. Rationale: “Project scaffolding, dependency installation and basic UI implementation are straightforward tasks with clearly defined requirements.” Earlier Sol/Medium/High entries remain historical records for their respective sessions.
+
 Current Stage 3 Plan setting, confirmed by the operator on 5 December 2026: **GPT-6.1 Sol, Medium reasoning effort**. Rationale: “The architecture and requirements are already established. This stage focuses on task decomposition, implementation sequencing and dependency planning rather than complex architectural decisions”. This applies to Stage 3; the prior High setting remains valid historical evidence for the Stage 2 revision session.
 
 Latest operator-confirmed setting for the Stage 2 reviewer-revision session: **GPT-6.1 Sol, High reasoning effort**, rationale: **“bcs its high complex and architecture”**. This overrides Medium for this revision session only; the prior Medium confirmation below remains historical evidence for earlier sessions. Settings are operator-reported, not independently inspected by the agent.
@@ -407,3 +409,99 @@ model:gpt 6.1 sol , medium
 - Commit created this session: none. Suggested message: `docs: plan JeevaLink implementation milestones and conventions`.
 - Screenshot/transcript: no export/screenshot captured. Available session artifacts are the saved documents and tool/chat transcript. Stage 3 planning completed; implementation and later stages have not started.
 - Final actual results: all final Stage 3 assertions passed (`PASS: final Stage 3 milestones, conventions, approval/model evidence, local links, fences and unchanged design.`). `git diff --check` exited 0 with line-ending warnings only. Final `git status --short`: ` M AGENTS.md`, ` M docs/evidence/session-log.md`, `?? docs/implementation-plan.md`. File listing still contains documentation only, with implementation-plan.md as the sole new file. Approved design SHA256 remained unchanged. No Stage 3 commit was created.
+
+## 2026-12-05 — Stage 3 final approval; Stage 4 Build / M1
+
+- Date/time: 5 December 2026, Asia/Calcutta; exact session start/end not captured.
+- Human approval: “Stage 3 has been reviewed, approved and closed at the documentation level. No further planning revisions are required.” Stage 4 Build authorized for M1 only. This supersedes prior Stage 3 planning-only restrictions for M1; M2 and hosted configuration remain unauthorized this turn.
+- Model (operator-confirmed): GPT-6.1, recorded exactly at the family level provided in this prompt; no Sol/other subvariant inferred for this session.
+- Reasoning effort (operator-confirmed): Low.
+- Selection rationale (verbatim): “Project scaffolding, dependency installation and basic UI implementation are straightforward tasks with clearly defined requirements.” No agent-selected setting or independent UI/runtime verification is claimed.
+
+### Prompt (verbatim)
+
+```text
+Read AGENTS.md and all approved project documentation.
+
+Stage 3 has been reviewed, approved and closed at the documentation level. No further planning revisions are required.
+
+Start Stage 4 — Build.
+
+Execute M1 — Runnable foundation and visual shell, as defined in docs/implementation-plan.md.
+
+Requirements:
+
+- Scaffold React, TypeScript and Vite within the existing repository.
+- Preserve all existing documentation.
+- Install only the approved dependencies required for M1.
+- Configure strict TypeScript, npm scripts, environment templates and .gitignore.
+- Implement the JeevaLink visual foundation using the approved branding and color palette.
+- Create a clean, modern healthcare startup interface with placeholder screen structures.
+- Include the persistent simulation safety notice.
+- Provide a clear missing-configuration state.
+- Verify selected dependency licenses.
+
+Follow the approved architecture and milestone definition of done.
+
+Run the relevant build, typecheck and verification commands. Fix any issues introduced during implementation.
+
+Do not fabricate backend functionality or successful donor responses.
+
+Do not configure hosted Supabase, implement database migrations or proceed to M2.
+
+Update docs/evidence/session-log.md with Stage 3 approval, actual session settings, generated files, commands, verification results, engineering decisions and unresolved issues.
+
+Report the local startup command, actual verification results and suggested commit message.
+
+Stop after M1 is complete.
+
+
+
+---
+
+gpt 6.1 , low
+
+**Rationale:** Project scaffolding, dependency installation and basic UI implementation are straightforward tasks with clearly defined requirements.
+```
+
+### Actual output and files
+
+- Created root app/configuration files: package.json, package-lock.json, .gitignore, .env.example, index.html, vite.config.ts, tsconfig.json, tsconfig.app.json and tsconfig.node.json.
+- Created src/main.tsx, src/App.tsx, src/styles.css and src/lib/config.ts; components AppShell.tsx, SafetyBanner.tsx, ConfigurationNotice.tsx, Icon.tsx and MapPlaceholder.tsx; screens Coordinator.tsx, Donor.tsx, RequestDetail.tsx and Access.tsx; public/favicon.svg.
+- Created scripts/generate-notices.mjs and THIRD_PARTY_NOTICES.md to reproduce/retain dependency license texts without adding a license-checking package.
+- Generated actual screenshot evidence: [coordinator desktop](screenshots/m1-coordinator-desktop.png) and [donor mobile](screenshots/m1-donor-mobile.png). Both were visually inspected. Screenshots contain no real donor/patient records or credentials.
+- Updated README.md with current M1 scope, startup, verification and public-environment instructions while retaining original starter guidance/status under explicitly historical headings. Updated this log only among evidence documents.
+- Generated ignored node_modules/ and dist/. Temporary configuration/browser verification scripts were tooling artifacts, not project test-suite dependencies; the temporary .m1-config-check.mjs was removed after execution. No Supabase directory, database migration, seed, auth client/session or hosted configuration created.
+
+### Engineering decisions and boundaries
+
+- Scaffolded in place without create-vite overwriting the documentation repository. Used only the 11 approved direct M1 packages and their transitive dependencies; exact direct versions pinned and npm lockfile generated. No Supabase CLI, React-Leaflet, UI framework, external font/image service, Playwright project dependency or later-milestone tooling installed.
+- Toolchain observed: Node v22.14.0, npm 9.4.2, Windows. Queried npm package version/license/engine/peer metadata before selecting versions. Selected TypeScript 5.9.3 and Node 22.14 typings; Vite/plugin engine ranges accept the installed Node. React 19.3.1 / React DOM 19.3.1; Supabase JS 2.120.0; Leaflet 1.9.4; Vite 8.4.1; React plugin 6.3.1; @types/react 19.3.3; @types/react-dom 19.3.0; @types/leaflet 1.9.23. Optional React compiler/Babel peers were not added as direct dependencies.
+- Strict TypeScript plus unused-code/fallthrough/unchecked-index checks; separate app/config typechecks. npm build includes typecheck. Vite uses relative assets and loopback-only local servers. Query-string screen navigation avoids a router dependency; preview links explicitly do not grant roles or imply authentication.
+- Modern map-first coordinator shell, mobile donor cards, request-detail/access layouts, system typography, all five approved palette tokens, visible keyboard focus and persistent simulation notice. Backend controls are disabled. Copy states “not connected,” “not loaded” and “not implemented,” rather than invented donor counts/responses/collection or scheduler success.
+- The map-like panel is an original labelled SVG illustration, not Leaflet/geographic/donor data. Supabase JS/Leaflet remain installed but uninitialized for later authorized work; no backend, tile, GPS or external messaging requests are made. No later functionality was mocked as working.
+- Public environment checking distinguishes missing/invalid/provided-format-but-unverified. It rejects malformed/unsafe URLs and secret-key formats, never echoes values, and creates no connection. An environment file/service is not required for the preview. Only blank public variables are committed in .env.example; local environment/build/auth artifacts are ignored.
+- Capabilities used: local reads/writes, npm registry metadata/install/clean install, TypeScript/Vite, dependency-file license inspection, existing Playwright skill/browser automation, local HTTP checks, screenshot viewing and Git checks. No subagents, hosted service setup, database work, commit, push or deployment.
+
+### Actual verification results
+
+- Initial `git status --short` was clean. `git log -3 --format=oneline` showed existing `8197e4b9476326e99479726f565f23d3b2f17c9e stage 3 - plan`, `2a93cb0b5ba211438b57162bfa5582d4805f2cdd stage-2 design`, and `4b611632771b1808a80e898e1ea63c8bb9b77f74 stage1`. These were pre-existing; no authorship inferred or Git configuration changed.
+- `npm view ... version license engines --json` / React-plugin peer metadata inspected for approved packages. `npm install --no-fund` exited 0: added 38 packages, audited 39, found 0 vulnerabilities. `npm ls --depth=0` confirmed exactly the 11 approved direct dependencies listed above.
+- `npm run typecheck` exited 0. `npm run build` exited 0, including both TypeScript checks. After verification of initial source, `npm ci --no-fund` performed a clean lockfile install: 38 packages, audited 39, 0 vulnerabilities. `npm run build` passed again: Vite transformed 26 modules; output index.html 0.68 kB, CSS 14.08 kB, JS 234.39 kB (72.58 kB gzip). These are actual tool-reported sizes, not backend performance results.
+- Dependency manifest/license files inspected. `npm run licenses:generate` exited 0: 11 direct / 38 installed packages recorded with full shipped notices. Direct packages are MIT except Leaflet BSD-2-Clause and TypeScript Apache-2.0. Installed transitive inventory also includes 0BSD, BSD-3-Clause, ISC and MPL-2.0, preserved in notices; no claim that every dependency is MIT. Native Rolldown binding declares MIT but has no standalone LICENSE: verified matching-version/declared-license parent rolldown package and included its project LICENSE with an explicit explanation. No third-party package source modified. Platform-specific optional packages absent from this Windows install are not claimed as inspected; rerun notice generation when changing platform/dependencies.
+- Existing [Playwright skill](C:/Users/LAYASREE/.agents/skills/playwright/SKILL.md) was used as verification tooling only. Its Playwright/Chromium were already installed; no project dependency or browser download added. Server detection first returned none, then found localhost:5173 after starting Vite. Temporary script `%TEMP%/playwright-test-jeevalink-m1.js` ran via the skill's `node run.js` executor with a visible browser.
+- Final browser result: `PASS: 16 screen/viewport cases; navigation, fallback, keyboard skip/focus, configuration details, disabled backend actions, no external requests and no browser errors.` Tested all four screens at widths 1440/768/390/320, no horizontal overflow, one h1, notice/config visible, no inputs collecting information, no enabled backend buttons, working query links/fallback, usable setup disclosure and skip-to-main focus. Two screenshots saved/inspected as linked above. This is not a full accessibility audit or a backend E2E test.
+- Temporary synthetic configuration verification exited 0: `PASS: 10 configuration cases (missing, unsafe/malformed, secret-key rejection, valid-format unverified); values never reflected in messages.` Included absent/partial config, invalid URL/remote HTTP/embedded credentials/path, secret prefix rejection and public-format HTTPS/local HTTP. No real service credentials were used.
+- `npm run preview` served the built app at 127.0.0.1:4173. `Invoke-WebRequest` smoke checks returned HTTP 200 for index plus both built JS/CSS assets. Preview was stopped after checking. Dev server was restarted with `npm run dev` and reported http://127.0.0.1:5173/; remains available locally at time of recording. Intentional Ctrl+C server stops report exit 1, not application failures.
+- `git diff --exit-code HEAD -- AGENTS.md docs/requirements.md docs/understand.md docs/design.md docs/implementation-plan.md docs/evidence/README.md` exited 0: approved baseline documents preserved. `Test-Path supabase` was false. Source/build scan found no secret-key/JWT credential patterns; .env.example variables are blank. This is a targeted scan, not a guarantee about all possible secret formats.
+- `git check-ignore .env.local .env.production .env.example node_modules dist` listed local env files/node_modules/dist and did not list .env.example. `git diff --check` passed with line-ending warnings only. Final Git status/scope checks appended after execution below.
+
+### Corrections, limitations and completion
+
+- Verification-script corrections: initial license-text check stopped on native Rolldown's omitted standalone LICENSE; corrected using matching-version project notice with provenance above. Initial browser runs failed on a test assumption about restored focus and an immediate post-navigation visibility assertion; corrected to start keyboard focus from a known anchor and await rendered destination content. The completed browser run passed; these were test-script corrections, not invented app failures/successes. One PowerShell parse error while retaining the notice generator caused no changes; rerun successfully without the problematic quoting.
+- Human corrections during this turn: none beyond the supplied Stage 3 approval, M1-only scope and operator settings. Visual foundation awaits human review; no claim of human acceptance of the running UI.
+- M1 definition of done: clean install/typecheck/build, runnable preview, approved visual shell/safety/focus, explicit missing config, safe blank environment template and dependency notices verified. Backend correctness/security/database/radius/concurrency gates remain future milestones, not tests passed here.
+- Unresolved issues: no M1 build/runtime blocker found. Authentication, real Leaflet map, database data, matching/scheduler and donor actions deliberately remain unimplemented; supplied-format config is not connectivity verification. Full accessibility/performance/backend validation belongs to later authorized work. No M2 started.
+- Startup: `npm ci` then `npm run dev` from the repository; open http://127.0.0.1:5173/. No service setup or environment values required for M1.
+- Commit created this session: none. Suggested message: `chore: scaffold JeevaLink frontend and visual foundation`.
+- Final actual Git/scope result: checks passed for the exact 11 approved direct packages, both screenshot/notices artifacts, unchanged approved documents, Git whitespace and M1-only file scope. `git status --short` showed modified README.md and docs/evidence/session-log.md; untracked .env.example, .gitignore, THIRD_PARTY_NOTICES.md, docs/evidence/screenshots/, index.html, package-lock.json, package.json, public/, scripts/, src/, tsconfig.app.json, tsconfig.json, tsconfig.node.json and vite.config.ts. node_modules/dist/local env files are ignored; no Supabase/M2 files. Final local dev HTTP smoke returned 200 at http://127.0.0.1:5173/. No commit, push or deployment performed. Stop after completed M1.
