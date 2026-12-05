@@ -2,6 +2,8 @@
 
 ## Operator-confirmed model settings
 
+Current Stage 3 Plan setting, confirmed by the operator on 5 December 2026: **GPT-6.1 Sol, Medium reasoning effort**. Rationale: “The architecture and requirements are already established. This stage focuses on task decomposition, implementation sequencing and dependency planning rather than complex architectural decisions”. This applies to Stage 3; the prior High setting remains valid historical evidence for the Stage 2 revision session.
+
 Latest operator-confirmed setting for the Stage 2 reviewer-revision session: **GPT-6.1 Sol, High reasoning effort**, rationale: **“bcs its high complex and architecture”**. This overrides Medium for this revision session only; the prior Medium confirmation below remains historical evidence for earlier sessions. Settings are operator-reported, not independently inspected by the agent.
 
 Confirmed by the operator on 5 December 2026 for the previous and current sessions in this project conversation, including Stage 1 and Stage 2:
@@ -319,3 +321,89 @@ model: gpt-6.1 sol , reasoning =high - bcs its high complex and architecture
 - Commit this session: none created. Suggested message: `docs: refine Stage 2 demo scenario and interface direction`. Existing Git history is inspected separately; no commit is attributed to this work without a real hash.
 - Human acceptance of these revisions: pending. Stop after Stage 2 revisions; no Stage 3 started.
 - Final verification results: PowerShell assertions exited 0 with `PASS: reviewer refinements, retained controls/diagrams, model history, fences, local links and whitespace.` `git diff --check` exited 0 with line-ending warnings only. `git status --short` still lists the pre-existing modified documentation files and untracked docs/design.md; this revision edited only design.md/session-log.md. `git log -3 --format=oneline` returned existing commit `4b611632771b1808a80e898e1ea63c8bb9b77f74 stage1`; no revision commit was created and its authorship was not inferred. No application or seed execution occurred.
+
+## 2026-12-05 — Stage 2 final approval and Stage 3: Plan
+
+- Date/time: 5 December 2026, Asia/Calcutta; exact session start/end not captured.
+- Human decision: “Stage 2 reviewer revisions have been accepted. Stage 2 is approved and closed at the documentation level.” This supersedes the earlier conditional/pending Stage 2 review status. The revised design.md is now the approved architectural baseline, without an implementation/clinical-validation claim. Stage 3 planning authorized; no implementation or external configuration authorized this turn.
+- Model: GPT-6.1 Sol, operator-confirmed.
+- Reasoning effort: Medium, operator-confirmed for Stage 3; the Stage 2 revision's High record remains unchanged.
+- Selection rationale (operator-confirmed, verbatim): “The architecture and requirements are already established. This stage focuses on task decomposition, implementation sequencing and dependency planning rather than complex architectural decisions”. Settings/rationale are reported by the operator, not inferred from runtime identity or independently inspected UI metadata.
+
+### Prompt (verbatim)
+
+```text
+Read AGENTS.md, docs/requirements.md, docs/understand.md, docs/design.md and docs/evidence/session-log.md.
+
+Stage 2 reviewer revisions have been accepted. Stage 2 is approved and closed at the documentation level.
+
+Start Stage 3 — Plan.
+
+Treat the revised design.md as the approved architectural baseline. Do not redesign the application or introduce additional features.
+
+Create docs/implementation-plan.md covering:
+
+1. Finalized MVP scope and non-goals.
+2. Project folder structure.
+3. Required dependencies and their purposes.
+4. Sequential implementation milestones.
+5. Supabase setup, database migrations and synthetic seed generation.
+6. Authentication and authorization implementation.
+7. Matching engine, automatic radius expansion and request lifecycle implementation.
+8. Frontend implementation following the approved UI direction.
+9. Integration and testing checkpoints.
+10. Deployment and automation strategy.
+11. Human actions required for external service configuration.
+12. Definition of done for each milestone.
+
+For each milestone, specify:
+
+- Tasks and dependencies.
+- Expected deliverables.
+- Verification criteria.
+- Suggested Git commit message.
+- Whether human intervention is required.
+
+Prioritize minimal development effort, existing open-source components and a polished end-to-end demonstration.
+
+Identify tasks Codex can execute independently and group required human actions to minimize interruptions.
+
+Update AGENTS.md with finalized architectural constraints and development conventions where necessary. Avoid duplicating the design documentation.
+
+Record Stage 2 final approval, Stage 3 session evidence and actual Git status in docs/evidence/session-log.md.
+
+Record model, reasoning effort and selection rationale based on operator-confirmed settings only.
+
+Do not implement application code, install dependencies or configure external services.
+
+Stop after completing Stage 3.
+
+
+
+model:gpt 6.1 sol , medium
+
+**Rationale:** The architecture and requirements are already established. This stage focuses on task decomposition, implementation sequencing and dependency planning rather than complex architectural decisions
+```
+
+### Actual output and engineering decisions
+
+- Generated: [../implementation-plan.md](../implementation-plan.md). Modified: [../../AGENTS.md](../../AGENTS.md) and this session log. No other project file intentionally changed.
+- Actual plan output: finalized MVP/non-goals; future folder tree and dependency/tool purposes; eight sequential milestones, each with tasks/dependencies, deliverables, verification/definition of done, suggested commit and human intervention. Includes migrations/seed/Auth/security/workflow/manual and automatic progression/frontend/testing/release sequencing, plus H1 setup and H2 review/release human-action batches.
+- Plan choices within the approved baseline: use a root Vite app, direct Leaflet integration, plain CSS, Node built-in tests/plain SQL assertions and focused Playwright checks. Defer installs and exact compatible version pins to implementation. A generated private fixture helper reuses one seed source for initial load/reset, preserving four user mappings. No application feature, data model or lifecycle redesign.
+- AGENTS.md changes: finalized the approved stack/polling and fictional-facility scope; linked design/implementation plan as the source of architecture/sequence; added strict TypeScript/lockfile, versioned migrations, isolated testing, deterministic seed, secret handling and evidence conventions. Did not duplicate schema/state diagrams or detailed timings.
+- Preserved approved design: SHA256 before planning `BDDCF42D24A9E8FAAE538B1F1B97AD50B16C4ABE6DFCB388967116465C691E74`; checked unchanged after planning. The design's historical pending-review wording is superseded by this approval record and the new plan, without rewriting the approved artifact.
+- Human corrections/decisions: final Stage 2 acceptance and Stage 3 boundaries/model/rationale supplied in this prompt; no later corrections supplied. Milestone grouping/tooling conventions are agent planning choices, not a claim of new human-approved architecture.
+- Capabilities actually used: local document reads/file listing, official tooling-documentation browsing, PowerShell documentation writes/assertions/SHA256 checks, Git status/history/diff checks. No subagents, application code, migration/seed execution, dependency installation, external service configuration, application tests, commit, push or deployment.
+- Sources inspected: official Vite setup, Supabase local migration/CLI prerequisites, Node built-in test runner and Playwright installation docs, linked in the plan. This was tooling reference checking, not service setup or observed version compatibility.
+
+### Actual verification and Git status
+
+- Read all five requested project files and docs/evidence/README.md before edits; repository contains documentation only at this point. File list obtained with `rg --files --hidden -g '!.git/**' .`.
+- Initial permitted-context `git status --short` returned no entries (clean working tree). `git log -3 --format=oneline` showed existing `2a93cb0b5ba211438b57162bfa5582d4805f2cdd stage-2 design` and `4b611632771b1808a80e898e1ea63c8bb9b77f74 stage1`. Those commits already existed; no authorship or new commit is claimed. No Git configuration changed.
+- PowerShell assertions after plan/AGENTS edits exited 0: `PASS: eight milestones and required fields, plan coverage, fences, local links and unchanged approved design.` Verified exactly eight milestone sections with all five required fields, planned scope topics, balanced fences, no whitespace-only lines, local link targets and unchanged design SHA256.
+- `git diff --check` exited 0 (line-ending warning only). At that checkpoint, `git status --short` showed ` M AGENTS.md` and `?? docs/implementation-plan.md`; `git diff --stat` showed AGENTS.md changes only because the new plan was untracked. This session log was then updated; final status/check results are appended below after execution.
+- All implementation/test/deployment commands in the plan are future checks; no npm/Supabase/browser tests or builds were run during Stage 3.
+- Remaining concerns: future Node/Docker/psql and free Supabase/Cron setup unverified; running correctness/security/accessibility/performance and demo reproducibility remain future milestone gates; organizer submission rules still need human confirmation. No unknown model setting remains for this operator-confirmed session.
+- Commit created this session: none. Suggested message: `docs: plan JeevaLink implementation milestones and conventions`.
+- Screenshot/transcript: no export/screenshot captured. Available session artifacts are the saved documents and tool/chat transcript. Stage 3 planning completed; implementation and later stages have not started.
+- Final actual results: all final Stage 3 assertions passed (`PASS: final Stage 3 milestones, conventions, approval/model evidence, local links, fences and unchanged design.`). `git diff --check` exited 0 with line-ending warnings only. Final `git status --short`: ` M AGENTS.md`, ` M docs/evidence/session-log.md`, `?? docs/implementation-plan.md`. File listing still contains documentation only, with implementation-plan.md as the sole new file. Approved design SHA256 remained unchanged. No Stage 3 commit was created.
