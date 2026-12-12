@@ -2,9 +2,9 @@
 
 Emergency blood donor coordination — hackathon prototype using synthetic donors and simulated dispatch. Not for clinical or emergency use.
 
-## Current status — Stage 4, M1
+## Current status — Stage 4, M3
 
-Stage 3 is approved and closed. M1 provides a runnable visual foundation only: coordinator, donor, request-detail and access previews, persistent safety notice and clear missing/invalid configuration states. No authentication, database, dispatch, donor responses or collection functionality is implemented. Approved planning documents remain in docs/.
+M2 is approved. M3 adds real local sign-in/sign-out, database-authorized coordinator/donor access and sanitized read operations to the approved visual foundation. The constrained schema and 500 deterministic fictional donors are included. Dispatch, response actions, scheduling and collection workflows remain later milestones. Approved planning documents remain in docs/.
 
 ## Run locally
 
@@ -15,9 +15,9 @@ npm ci
 npm run dev
 ```
 
-Open **http://127.0.0.1:5173/**. The development server binds to the loopback interface. Screens use `?view=coordinator`, `?view=donor`, `?view=request` and `?view=access`; these are UI previews, not role changes or authenticated sessions. An unknown view returns the coordinator preview.
+Open **http://127.0.0.1:5173/**. The development server binds to the loopback interface. Screens use `?view=coordinator`, `?view=donor`, `?view=request` and `?view=access`; access is restricted by the database role assigned to the signed-in account. An unknown view returns the authorized home screen.
 
-No environment file or Supabase service is needed to explore M1. Missing configuration is expected. `.env.example` documents the public variables for future work; optional local values belong in ignored `.env.local`. Never put a secret/service-role key in a `VITE_` variable. Even correctly formatted public configuration only reports “connection unverified” in M1; it does not connect or enable actions.
+Without configuration, the app shows a clear setup state and disables sign-in. Follow [local Auth setup](docs/local-auth.md) to provision fictional accounts and set the two public variables in ignored `.env.local`. Never put a secret/service-role key in a `VITE_` variable. Configuration alone does not grant a role; profiles and donor mappings are provisioned by the operator.
 
 ```sh
 npm run typecheck
@@ -26,9 +26,9 @@ npm run preview
 npm run licenses:generate
 ```
 
-`build` includes typechecking and generates ignored `dist/`; `preview` serves that build at **http://127.0.0.1:4173/**. `licenses:generate` reads installed package manifests/license texts and regenerates [third-party notices](THIRD_PARTY_NOTICES.md), without another dependency. Runtime and dev dependencies are pinned in package.json/package-lock.json. Supabase JS and Leaflet are installed as approved but are not initialized in M1. The map-like visual is an original labelled SVG illustration, not a real map, location source or active search; no tiles or backend requests are sent.
+`build` includes typechecking and generates ignored `dist/`; `preview` serves that build at **http://127.0.0.1:4173/**. `licenses:generate` reads installed package manifests/license texts and regenerates [third-party notices](THIRD_PARTY_NOTICES.md), without another dependency. Runtime and dev dependencies are pinned in package.json/package-lock.json. Supabase JS supports authentication and authorized reads. Leaflet integration remains M6 work; the current map-like visual is a labelled SVG placeholder and sends no tile requests.
 
-Local verification and screenshot references are recorded in [the session log](docs/evidence/session-log.md). Database migrations/seed, hosted setup and M2 have not started.
+Local verification and screenshot references are recorded in [the session log](docs/evidence/session-log.md). M3 verification uses disposable local Supabase; no hosted setup has been performed.
 ## Original starter guidance (historical)
 Open this folder in your editor with Codex. Read AGENTS.md and docs/requirements.md. Run the Stage 1 prompt below. Do not implement the app yet.
 
@@ -41,3 +41,7 @@ Planning only. No application, database, deployment, tests or actual Codex sessi
 ## M2 database foundation
 
 Versioned schema migrations and deterministic synthetic fixtures are under [supabase](supabase/README.md). Run `npm run seed:check`; for isolated local SQL verification on Windows, run `npm.cmd run test:db -- --confirm-disposable` with Docker running. The test runner creates its own temporary Supabase project and never accepts a hosted database target. This milestone adds no working backend UI or authentication.
+
+## M3 local authentication
+
+See [local Auth setup and security verification](docs/local-auth.md) for provisioned account mapping and `npm.cmd run test:auth -- --confirm-disposable`. The app supports real sign-in/sign-out and authorized reads; request and donor response actions remain disabled. Hosted setup requires separate authorization.

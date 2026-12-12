@@ -633,3 +633,119 @@ gpt6-astra, high
 - Human actions: **none required to finish M2 database verification**. No hosted configuration needed. If the operator changed model/effort for the resumed session, supply those settings for the evidence record; they have not been inferred. M2 correctness/security gates are unblocked; future Auth/RPC/lifecycle/Cron/UI integration remain outside this milestone.
 - Commit created: none. HEAD remains `8920bede35831e3304282bddfabb8f018bcd23c8`. Suggested commit: `feat: add constrained database schema and deterministic fixtures`. No push/deployment, screenshot or fabricated transcript export; actual tool/chat outputs and saved artifacts are the evidence.
 - Final observed working-tree scope before this completion append: modified AGENTS.md (external addition preserved), README.md, docs/evidence/session-log.md and package.json; new .gitattributes, scripts/check-seed.mjs, scripts/demo-expected.json, scripts/generate-seed.mjs, scripts/test-db.mjs, supabase/ and tests/. Package-lock and src unchanged. Stop after M2.
+
+## 2026-12-12 — Stage 4 / M3: Auth, roles and sanitized reads
+
+- Human decision: **M2 reviewed and approved**, based on recorded verification; no corrective changes required. Authorized M3 only. M6 feedback remains deferred: reduce introductory heading size, raise the map, hide the configuration banner after successful connectivity, replace marketing copy with actionable request information.
+- Operator-confirmed model: **gpt6 astra**; reasoning: **high**. Operator rationale: “Authentication, role isolation, RLS and database function authorization are security-sensitive. Mistakes at this stage could expose private donor data or permit unauthorized operations.” These are operator-reported selections; runtime settings are not independently inferred.
+- Actual repository is `C:\Users\LAYASREE\Downloads\jeeva link\jeevalink`; supplied environment still pointed to the old, nonexistent starter path. Used the actual repository explicitly and command-scoped Git safe.directory; no global Git configuration change.
+- Starting Git state: clean, HEAD `e0eeb54cd7a6ce80bbcee74fc126cd146cef0fe5` (`feat: add constrained database schema and deterministic fixtures`), following `8920bede35831e3304282bddfabb8f018bcd23c8` (`stage 4 - skeleton and ui`). These pre-existing commits were observed, not created by this session.
+
+### User prompt (verbatim)
+
+```text
+Read AGENTS.md and the relevant approved design, implementation plan and previous session evidence.
+
+M2 has been reviewed and approved based on the recorded verification results. No corrective changes are required.
+
+Continue Stage 4 — Build.
+
+Execute M3 — Auth, roles and sanitized read boundary, as defined in docs/implementation-plan.md.
+
+Implement:
+
+1. Supabase client initialization using validated public environment configuration.
+2. Authentication, sign-in, sign-out and session management.
+3. Coordinator and donor role handling.
+4. Protected screen access based on database-authorized roles.
+5. Operator-provisioned profile and donor account mappings.
+6. Least-privilege RLS policies and function execution grants.
+7. Sanitized coordinator snapshot, donor inbox and settings read operations.
+8. Generated public database types and typed API wrappers.
+9. Parameterized demo-account mapping script and concise setup instructions.
+
+Security requirements:
+
+- Never trust client-selected roles or editable user metadata.
+- Disable public signup.
+- Never expose raw donor coordinates, restriction flags or other donors' private information.
+- Never expose service-role keys in frontend code, screenshots, logs or Git.
+- Preserve deny-by-default access and existing database constraints.
+- Ensure logout clears previous user data and polling.
+- Check authorization at the database/API level, not only in the UI.
+
+Verification:
+
+- Reuse the existing disposable local Supabase testing approach.
+- Test with real local authentication sessions and independent access tokens.
+- Verify coordinator ownership boundaries and donor inbox isolation.
+- Verify anonymous access denial, guessed-ID rejection, role escalation prevention and private helper execution denial.
+- Verify missing configuration and invalid credentials are handled clearly.
+- Run relevant database regression tests, typecheck and production build.
+
+Keep changes minimal. Preserve the approved visual foundation and record deferred M6 UI feedback without implementing it now.
+
+Do not implement the matching engine, dispatch mutations, automatic scheduling or later milestones.
+
+Do not configure hosted Supabase.
+
+Follow the Usage Efficiency instructions in AGENTS.md. Reuse existing tooling, avoid redundant checks and group any necessary human intervention.
+
+Record M2 approval, actual model/reasoning settings, implementation decisions, verification results, files and blockers in docs/evidence/session-log.md.
+
+Report the actual results and suggested commit message.
+
+Stop after M3. Do not claim completion if mandatory authentication or security verification remains blocked.
+
+---
+
+model gpt6 astra - reasonng high
+
+**Rationale:** Authentication, role isolation, RLS and database function authorization are security-sensitive. Mistakes at this stage could expose private donor data or permit unauthorized operations.
+```
+
+### Implementation and engineering decisions
+
+- Read AGENTS.md, relevant approved requirements/design/M3 plan, evidence instructions and previous M2 evidence. Used local files, shell, Docker/Postgres, cached pinned Supabase CLI 3.5.0, existing Supabase JS dependency, official Supabase documentation and the installed Playwright skill/Chromium. No application dependencies installed, subagents spawned, hosted configuration, messages sent, commits, pushes or deployment.
+- Added one ordered M3 migration; approved M2 migrations/seed are unchanged. Own-profile SELECT policy supplies nonrecursive database role checks. Requests/waves/audit are owner-only; fictional facility anchors are visible to provisioned users. Raw browser writes and all private-schema reads/helper execution remain denied.
+- Three read-only RPCs check database roles/ownership explicitly and use empty search_path: coordinator summaries/detail, mapped caller inbox, sanitized settings. Nested JSON uses explicit field allowlists. No donor coordinates/restrictions/other donor identifiers; donor distance is a band. Timeline detail is limited to latest 20 events; scheduler status is read-only, with null stalled status in manual mode. No scheduling or dispatch behavior added.
+- Public configuration validates URL and publishable-key format before creating a typed singleton client. Session subscription stays synchronous; cancellable database profile lookup assigns roles. No role picker, user-metadata authorization or signup UI. Logout removes protected screens immediately and cancels reads/timers; server logout failure is reported. Existing access JWTs may remain valid until expiry; no global revocation claim.
+- Minimal read integration/poll cleanup enables M3 verification while preserving the M1 visual foundation. Action buttons/map/activity view remain placeholders for approved later milestones. Acceptance, screening and collection retain distinct labels and persistent simulation/safety notices.
+- Added operator-only parameterized mapping SQL for four existing Auth UUIDs; validates accounts, rejects conflicting mappings/role changes and preserves fixture mappings. It creates no browser impersonation endpoint and contains no passwords/keys.
+- Generated public TypeScript types from the actual local database. Wrapper types account for nullable RETURNS TABLE fields which the generator does not describe; consumed JSONB inbox fields are validated.
+- Extended disposable runner with Auth/API mode and seven actual password sessions. Random accounts and independent tokens are restricted to the new local stack; CLI status/admin credentials stay in memory. Test-only requests/alerts are privileged fixtures, not application dispatch. Temporary browser credentials are removed in finally; no screenshots/traces/auth-state export.
+- Historical test:db retains the M2 migration prefix/original deny-all suite. Current test:auth applies all migrations and runs M2 constraint/seed/restoration regression plus M3 grants/API checks. Build first to support the actual-secret scan of source/bundle. No target URL/project override or hosted reset allowed.
+
+### Files generated or changed
+
+- New: `supabase/migrations/20261212000100_authorized_reads.sql`, `supabase/tests/003_read_security.sql`, `scripts/bind-demo-users.sql`, `tests/auth.test.mjs`, `docs/local-auth.md`.
+- New frontend: `src/lib/supabase.ts`, generated `src/lib/database.types.ts`, `src/lib/api.ts`, `src/hooks/useAuth.ts`, `src/hooks/useSnapshot.ts`.
+- Updated: `src/App.tsx`, `src/lib/config.ts`, `src/components/AppShell.tsx`, `src/components/ConfigurationNotice.tsx`, `src/screens/Access.tsx`, `src/screens/Coordinator.tsx`, `src/screens/Donor.tsx`, `src/screens/RequestDetail.tsx`, `src/styles.css`, `scripts/test-db.mjs`, `supabase/config.jsonc`, `package.json`, `.gitattributes`, `README.md`, this log. Dependency lock and approved architecture remain unchanged.
+- Temporary browser test: `%TEMP%\playwright-test-jeevalink-m3.js`, executed through the installed Playwright skill. Temporary local stack source copies retained for diagnosis; credentials are not evidence artifacts.
+
+### Observed verification and corrections
+
+- `npm run typecheck`: passed. `npm run build`: passed (includes strict typecheck), Vite 8.4.1, 73 modules; JS 461.04 kB / gzip 131.44 kB, CSS 14.61 kB / gzip 3.87 kB. `npm.cmd run seed:check`: 7 passed, 0 failed; deterministic artifacts still match.
+- Initial Auth bootstrap rejected obsolete `inbucket` configuration; corrected to CLI 3's local_smtp. No database test pass claimed for that attempt.
+- First actual Auth stack passed SQL regression/grants but password login failed with `email_provider_disabled` (422). Corrected config to `auth.email.enabled=true` and global `auth.enable_signup=false`; disabling the deprecated provider-level enable_signup was incorrect. Failed stack cleanup succeeded.
+- Next run passed SQL and reached API privacy checks; private-schema requests correctly returned 406/PGRST106, outside the original denial assertion's status list. Changed this check to require exactly 406/PGRST106. This was an assertion correction, not an access-policy relaxation. Failed stack cleanup succeeded. A first PowerShell replacement did not match the source; inspected and corrected the line before rerunning.
+- Final combined Auth/API/browser verification and cleanup results are appended below once observed. No completion inferred from partial runs.
+
+### M3 continuation and browser harness corrections
+
+- User prompt (verbatim): `continue`. Resumed the same authorized M3 scope. Original operator-confirmed gpt6 astra / high settings and rationale remain above; no changed settings were supplied or inferred for this continuation.
+- Automatic approval review temporarily failed due to a usage limit while requesting Git inspection. That command did not execute; the review explicitly said this was not an unsafe-action determination. On continuation, the authorized inspection succeeded. No approval bypass attempted.
+- Full SQL regression, grants and seven-session API tests passed on disposable stacks `jeevalink_m3_test_533b2e940121` and `jeevalink_m3_test_e1deefbf4a86`. Actual disposable admin key/passwords/access tokens were absent from frontend source and production bundle. Overall runs still exited 1 because the browser harness could not start both Vite variants; both stacks were cleaned up.
+- Browser harness corrections: pass the repository path explicitly because the skill executor changes cwd; capture startup diagnostics without credential values. A standalone Vite launch succeeded, and the skill startup probe identified Vite 8's project process lock. Added Vite's supported `--bypass-lock` only to the two temporary test servers (configured and missing-config variants on separate loopback ports). This is a dev-server process option, not a database/security/approval bypass. Stopped the diagnostic server/probe. No application change was required.
+- On resume, `git diff --check` passed with Windows line-ending warnings only. `git diff --exit-code HEAD -- package-lock.json AGENTS.md docs/design.md docs/implementation-plan.md docs/requirements.md docs/understand.md supabase/migrations/20261205000100_schema.sql supabase/migrations/20261205000200_seed_restoration.sql` exited 0. Approved baseline, M2 migrations and application dependencies are unchanged. Git HEAD/history remain the two hashes recorded above.
+
+### M3 completion — 12 December 2026
+
+- `npm.cmd run test:auth -- --confirm-disposable`, with the installed Playwright runner enabled through `JEEVALINK_M3_BROWSER_SCRIPT` / `JEEVALINK_PLAYWRIGHT_RUNNER`, **exited 0**. Final disposable project: `jeevalink_m3_test_c343aea2e971`, workspace `%TEMP%\jeevalink-m2-K4v4A1`. Actual final outputs included `PASS: M3 real Auth/API security checks and M2 constraint regression.` and successful stack removal without backup. Temporary browser credential input was deleted; test servers/browser closed.
+- SQL regression passed: 500 fictional donors/three anchors, exact 3/5/10 km fixture sets, boundary/tie cases, ten restorations preserving mappings, constraints and lock checks. M3 catalog checks passed for RLS, denied raw writes/private reads/helper execution, exact RPC grants and empty definer search paths.
+- Seven independent real password sessions passed owner/inbox isolation, anonymous/unprovisioned/unmapped denial, foreign/guessed request rejection, metadata/role escalation prevention, raw private-schema/API denial and disabled public signup. Refresh and sign-out passed. Operator mapping succeeded twice with the same UUIDs. Returned RPC fields were checked recursively for private fields. Actual admin key/passwords/access tokens were absent from frontend source and production bundle; values were never printed.
+- Headed Chromium browser checks passed: missing configuration disables login; invalid credentials show a clear error; real coordinator login survives reload and reads its request; cross-role screens deny access; donor A sees its own alias/inbox without donor B; unprovisioned account is denied; 390 px donor view has no horizontal overflow. A real pending snapshot was held across logout; protected data disappeared, local session storage cleared and **zero REST reads occurred during the subsequent 5.6 seconds**. No page errors were observed. No screenshot or browser-state export was made.
+- Updated README current status/setup and `.env.example` comments to describe M3 accurately; original historical starter guidance and earlier session evidence retained. An initial documentation edit hit a PowerShell quote parse error and made no changes; corrected quoting and reapplied.
+- Earlier passing typecheck/build and seven seed tests remain applicable; subsequent changes were test harness/documentation only. No redundant application rebuild was required. Generated public types use the same tested schema.
+- Actual result: M3 authentication, database-authorized roles, sanitized reads, mapping/runbook and security verification complete. **No mandatory verification blocker or human intervention remains for M3.** To use a persistent local workspace, follow docs/local-auth.md to provision fictional accounts and supply public configuration; disposable test accounts were removed. Hosted configuration and all later milestones remain unperformed. Deferred M6 visual feedback is preserved.
+- No commit created, push or deployment. HEAD remains `e0eeb54cd7a6ce80bbcee74fc126cd146cef0fe5`. Suggested commit: `feat: enforce demo authentication and authorized data access`. Working tree contains the M3 files listed above plus the updated `.env.example`; approved baseline documents, AGENTS.md, M2 migrations and package-lock.json remain unchanged. Stop after M3.
