@@ -1,0 +1,4 @@
+# Generated fixture artifacts must retain byte-identical content after checkout.
+supabase/migrations/*.sql text eol=lf
+supabase/seed.sql text eol=lf
+scripts/demo-expected.json text eol=lf

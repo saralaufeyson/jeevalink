@@ -37,3 +37,7 @@ Read AGENTS.md and docs/requirements.md. Work only on Understand. Critically rev
 
 ## Original starter status (historical)
 Planning only. No application, database, deployment, tests or actual Codex sessions exist yet.
+
+## M2 database foundation
+
+Versioned schema migrations and deterministic synthetic fixtures are under [supabase](supabase/README.md). Run `npm run seed:check`; for isolated local SQL verification on Windows, run `npm.cmd run test:db -- --confirm-disposable` with Docker running. The test runner creates its own temporary Supabase project and never accepts a hosted database target. This milestone adds no working backend UI or authentication.

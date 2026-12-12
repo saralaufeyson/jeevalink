@@ -505,3 +505,131 @@ gpt 6.1 , low
 - Startup: `npm ci` then `npm run dev` from the repository; open http://127.0.0.1:5173/. No service setup or environment values required for M1.
 - Commit created this session: none. Suggested message: `chore: scaffold JeevaLink frontend and visual foundation`.
 - Final actual Git/scope result: checks passed for the exact 11 approved direct packages, both screenshot/notices artifacts, unchanged approved documents, Git whitespace and M1-only file scope. `git status --short` showed modified README.md and docs/evidence/session-log.md; untracked .env.example, .gitignore, THIRD_PARTY_NOTICES.md, docs/evidence/screenshots/, index.html, package-lock.json, package.json, public/, scripts/, src/, tsconfig.app.json, tsconfig.json, tsconfig.node.json and vite.config.ts. node_modules/dist/local env files are ignored; no Supabase/M2 files. Final local dev HTTP smoke returned 200 at http://127.0.0.1:5173/. No commit, push or deployment performed. Stop after completed M1.
+
+## 2026-12-05 — M1 approved; Stage 4 Build / M2
+
+- Operator-confirmed model: **gpt6-astra**. Reasoning effort: **High**. These are operator-supplied settings, not independently inspected runtime settings.
+- Selection rationale (verbatim): “Database constraints, deterministic geographical fixtures, security boundaries and migration correctness are foundational decisions that affect all subsequent implementation milestones.”
+- Human review decision: M1 reviewed and approved; no immediate corrections. M2 authorized only; no hosted Supabase configuration, M3 authentication or later milestone authorized.
+- Deferred UI feedback for **M6**: reduce the introductory heading size; bring the interactive map higher in the coordinator dashboard; hide the missing-configuration banner when connectivity is successfully established; replace introductory marketing copy with actionable request information. Recorded for M6; not implemented in M2.
+- Initial Git status: clean. Existing HEAD `8920bede35831e3304282bddfabb8f018bcd23c8` — `stage 4 - skeleton and ui`. Earlier observed commits: `8197e4b9476326e99479726f565f23d3b2f17c9e` — `stage 3 - plan`; `2a93cb0b5ba211438b57162bfa5582d4805f2cdd` — `stage-2 design`; `4b611632771b1808a80e898e1ea63c8bb9b77f74` — `stage1`. These commits existed before this session; no authorship inferred.
+
+### Prompt (verbatim; trailing HTML space omitted)
+
+```text
+Read AGENTS.md and the approved project documentation.
+
+M1 has been reviewed and approved. No immediate corrections are required.
+
+Record the following deferred UI reviewer feedback for M6:
+
+- Reduce the introductory heading size.
+- Bring the interactive map higher in the coordinator dashboard.
+- Hide the missing-configuration banner when connectivity is successfully established.
+- Replace introductory marketing copy with actionable request information.
+
+Continue Stage 4 — Build.
+
+Execute M2 — Schema, constraints and reproducible fixtures, as defined in docs/implementation-plan.md.
+
+Before implementation:
+
+- Inspect the availability of Node.js, npm, Docker, Supabase CLI and psql.
+- Reuse existing tooling wherever possible.
+- Group any missing prerequisites requiring operator intervention into a single request.
+- Continue independent implementation tasks even if database execution is temporarily blocked.
+
+Implement:
+
+1. Approved versioned PostgreSQL migrations.
+2. Public and private schemas, relationships, constraints and indexes.
+3. Deny-by-default grants and RLS policies.
+4. Shared transaction lock helper.
+5. Three fictional facility anchors.
+6. Exactly 500 deterministic synthetic donor profiles.
+7. Approved A/B/C demonstration fixtures at 3,800 m, 4,400 m and 7,500 m.
+8. Reusable deterministic seed restoration helper.
+9. Fixture generation and validation scripts.
+10. Database constraint and seed verification tests.
+
+Verify that the default F1/O-negative scenario produces:
+
+- 3 km: zero qualifying donors.
+- 5 km: donors A and B only.
+- 10 km: donors A, B and C only.
+
+Use ordinary matching predicates rather than hardcoded donor allowlists.
+
+Follow the approved design and M2 definition of done. Do not redesign the architecture or introduce unnecessary dependencies.
+
+Run verification against an isolated disposable database when available. Do not run destructive operations against existing hosted databases.
+
+Do not configure hosted Supabase without authorization. Do not implement M3 authentication or later milestones.
+
+Update docs/evidence/session-log.md with M1 approval, deferred reviewer feedback, actual session settings, implementation decisions, files, commands, results and blockers.
+
+Report any required human actions together, actual verification results and the suggested commit message.
+
+Stop after M2. Do not claim completion if mandatory verification remains blocked.
+
+---
+
+gpt6-astra, high
+
+**Rationale:** Database constraints, deterministic geographical fixtures, security boundaries and migration correctness are foundational decisions that affect all subsequent implementation milestones.
+```
+
+### Implementation and observed setup
+
+- Read AGENTS.md, requirements, understand, design, implementation plan, evidence README and prior session evidence. Preserved approved architecture and M1 frontend.
+- Node v22.14.0 / npm 9.4.2 available. Docker CLI 29.0.1 installed; initial engine connection failed because Docker Desktop was stopped. `docker desktop start` succeeded; subsequent engine inspection reported Linux / 29.0.1. Existing unrelated images/containers were not modified.
+- Supabase CLI and host psql were absent from PATH. Queried `npm view supabase version license engines --json`: version 3.5.0 / MIT. Used pinned `npm.cmd exec --yes --package=supabase@3.5.0 -- supabase ...`; actual CLI `--version` returned 3.5.0. No application package/dependency/lockfile change required for this cached CLI. Use container psql instead of installing another host tool.
+- `supabase init` produced config.jsonc (CLI 3 format); reduced it to the required local settings, public-only API exposure and disabled implicit object grants. This tooling filename differs from the plan's proposed config.toml; no architecture change. No hosted login/link/configuration performed.
+- A local `db start` bootstrap downloaded Supabase Postgres `17.12.0.006`, digest `sha256:1fe65f6411963e7aee04b9bbf4dbec784879cf179e447ca54b040454bb01e6a7`. Initial public.ecr.aws TLS handshake timed out; automatic retry downloaded the image. CLI bootstrap also downloads platform schema migration images; this does not enable product Realtime or implement Auth flows.
+- Added schema migration with eight tables, range/enum/unit/deadline checks, composite wave/request FK, duplicate wave/alert keys and partial unique active donor reservation. The request/donor unique index covers the requested request_id lookup index, avoiding a redundant index. Public/private separation and raw-location privacy preserved.
+- Deny-by-default means revoked grants plus RLS enabled without any permissive policy. Future role/ownership SELECT policies remain M3. Globally revoked default PUBLIC function EXECUTE as well as per-schema grants; every private helper explicitly revoked. Shared invoker lock helper has empty search_path, one fixed transaction advisory key and bounded acquisition timeout.
+- One generated payload supplies initial seeding and private restoration. Restorer takes the shared lock, rejects an existing request run, restores exactly 500 donors/three facilities, and preserves donor user_id mappings and all profiles/Auth. Clock/generation/run lifecycle is deliberately left to the later reset RPC; seed only inserts the initial singleton when absent.
+- Deterministic PRNG and spherical coordinates; A/B/C distances 3800/4400/7500 m; explicit boundary/tie/exclusion subset; ordinary eligibility excludes other 497 from the default demo. No hardcoded matcher allowlist, automatic acceptance, clinical clearance or real donor/contact data.
+- Added built-in Node fixture checks and SQL integrity/security/restoration tests; SQL Haversine is test-only, with production matcher deferred to M4. Database runner creates a random isolated local Supabase project, rejects alternate/hosted targets, uses container psql, rebuilds twice, and cleans up only its own stack. No new test package or custom service.
+- References inspected: official Supabase CLI and PostgreSQL privilege/RLS docs linked in supabase/README.md. No clinical research or new medical claim this session. No subagents or external messaging used.
+
+### Actual generated/changed files
+
+- Created `supabase/config.jsonc`, `supabase/.gitignore`, `supabase/README.md`, `supabase/migrations/20261205000100_schema.sql`, generated `supabase/migrations/20261205000200_seed_restoration.sql`, `supabase/seed.sql`, `supabase/tests/001_schema_seed.sql`, `supabase/tests/002_security.sql`.
+- Created `scripts/generate-seed.mjs`, `scripts/check-seed.mjs`, `scripts/demo-expected.json`, `scripts/test-db.mjs`, `tests/seed.test.mjs`.
+- Updated package.json with seed/database commands, README.md with local database instructions, and this evidence log. Additional final checks/corrections and actual database outcomes follow below.
+
+### Verification observed so far (not a completion claim)
+
+- `node --test tests/seed.test.mjs` and `npm run seed:check`: seven tests passed; deterministic artifacts, 500 unique donors/eight groups/three anchors, default radius sets, nine ring edges, ties, exclusion predicates and ten regenerations.
+- `node --check scripts/test-db.mjs`: passed. `npm run build`: passed, including strict app/config TypeScript checks; 26 modules, unchanged M1 output sizes (JS 234.39 kB, gzip 72.58 kB).
+- `git diff --check`: passed at this checkpoint with LF/CRLF warning only.
+- Corrections: PowerShell npm.ps1 swallowed flags in the first CLI/version and database-test invocations (reported npm 9.4.2 / missing disposable confirmation); switched to npm.cmd. The guarded test runner refused the missing confirmation before any database mutation. One Set-Content invocation failed parameter binding; reran with explicit -LiteralPath/-Value. No tests reported as passed from those failed commands.
+- Database execution results, final Git status and remaining human actions are recorded after actual execution below. No commit, push or deployment performed.
+
+- An additional `Usage Efficiency` section appeared in AGENTS.md during execution. The agent did not author it; inspected the diff, retained it, and followed its guidance on targeted reads, concise evidence and milestone scope. Final Git status therefore includes an external AGENTS.md change, which must not be attributed to M2 implementation edits.
+- Added .gitattributes for generated SQL/fixture metadata LF endings so Windows Git checkout cannot break byte-for-byte regeneration checks.
+
+## 2026-12-12 — Stage 4 / M2 resumed
+
+- User prompt (verbatim): `continue`. Continues the authorized M2 scope; no later milestone or hosted work authorized.
+- Original M2 operator-confirmed settings remain recorded above: gpt6-astra / High and the supplied rationale. No new settings were supplied for this resumed session; independent runtime/model selection is unobservable and any changed settings remain pending operator input.
+- The previous attempt was interrupted by automatic approval review failing because of a usage limit. The rejected action was a read-only fixture/Git/Docker resource inspection; it was not executed, and the tool explicitly said this was a review-service failure rather than an unsafe-action determination. No bypass attempted. Earlier database test process handles are no longer available, so their completion/cleanup cannot be inferred.
+- Re-read current AGENTS.md and the relevant evidence tail; saved M2 files and the external Usage Efficiency addition remain present. Docker was stopped on resume; `docker desktop start` requested, subsequent status initially `starting`. Database tests must produce fresh observed results before M2 completion.
+- Tightened the test runner's local-Docker guard to respect DOCKER_CONTEXT precedence over DOCKER_HOST. No hosted target argument is accepted.
+
+### Observed verification and completion — 12 December 2026
+
+- Docker Desktop started successfully; engine remained Linux / 29.0.1. Inspected the old bootstrap database: no JeevaLink donor/request tables and zero Auth users. Cleaned up only the two known M2-created interrupted stacks (`jeevalink` and `jeevalink_m2_test_4d4974901ac4`) using pinned CLI `stop --no-backup` with their exact workdirs; both reported stopped. No existing hosted database or unrelated Docker project was reset.
+- `npm.cmd run test:db -- --confirm-disposable` **exited 0** against newly generated project `jeevalink_m2_test_147a8b6beed0`, in OS-temp workspace `jeevalink-m2-yTqZzQ`. Actual server: **PostgreSQL 17.12**, x86_64 Linux. CLI 3.5.0 bootstrapped platform schemas, applied both migrations/seed, then completed **two fresh local database rebuilds** with both SQL suites and repeat seeding. The final output was `PASS: two disposable Supabase migration rebuilds, SQL constraints/security/restoration and repeat seeding.`
+- Each SQL replay verified exactly 500 unique synthetic donors, eight groups, three fictional anchors, A/B/C distances 3800/4400/7500 m, **3 km: zero**, **5 km: A/B only**, **10 km: A/B/C only**, all nine ring boundaries, inclusive SQL thresholds and stable tie ordering. These are actual database fixture/predicate results; the production dispatch engine remains M4 work.
+- Each replay performed **ten fixture restorations** after deliberate test mutations. All donor fields, facility records, A/B/C user mappings, four profiles and default eligibility were preserved/restored as intended. The helper refused a populated request run and did not change clock/generation. These are fixture-helper tests, not later reset-RPC/lifecycle tests.
+- Actual invalid inserts/updates were rejected for enums, coordinate ranges/NaN/infinity, synthetic flag, mapping uniqueness/FKs, singleton settings, units/targets/components, request deadlines/durations, expansion state, duplicate creation key/wave/alert, mismatched wave/request linkage, negative distance, screening/collection inconsistencies and audit allowlists/null values. Active cross-request reservation uniqueness held; failed screening released it. Acceptance retained zero collection; collected participation could not become withdrawn/expired. The advisory transaction lock was observed held and restored the caller's timeout setting. No broader concurrency/lifecycle claims are made.
+- Direct `anon` and `authenticated` SQL role tests denied raw reads/deletes/truncates and private helper execution. Catalog checks confirmed revoked grants/default function execution and RLS on all eight tables. Deliberate temporary DML grants still exposed zero rows, rejected inserts and prevented role updates under RLS. Test identities/grants/mutations rolled back.
+- The runner's final cleanup reported the new disposable stack removed without backup; temporary source/config copies were retained in OS temp for diagnosis. Initial schema bootstrap downloaded GoTrue's schema-migration image as required by local Supabase; no sign-in UI, application Auth flow, hosted setup or product Realtime was implemented.
+- Final `npm run seed:check`: **7 passed, 0 failed**. `node --check scripts/test-db.mjs`: passed. `git diff --check`: passed with line-ending warnings only. Git attributes confirm LF for generated fixture SQL/metadata; Supabase `.temp` and local environment files are ignored.
+- `git diff --exit-code HEAD -- src package-lock.json docs/design.md docs/implementation-plan.md docs/requirements.md docs/understand.md docs/evidence/README.md`: exited 0. Frontend, application dependency lock and approved baseline documents are unchanged. The initial M2 `npm run build`/strict TypeScript pass remains applicable to that unchanged frontend; it was not redundantly rerun on resume.
+- Actual output: M2 schema/security foundation, single deterministic fixture source/restorer, Node/SQL verification tools and local setup documentation are complete. M1 approval and all four deferred M6 UI comments remain recorded above. No UI revisions or later milestone started.
+- Human actions: **none required to finish M2 database verification**. No hosted configuration needed. If the operator changed model/effort for the resumed session, supply those settings for the evidence record; they have not been inferred. M2 correctness/security gates are unblocked; future Auth/RPC/lifecycle/Cron/UI integration remain outside this milestone.
+- Commit created: none. HEAD remains `8920bede35831e3304282bddfabb8f018bcd23c8`. Suggested commit: `feat: add constrained database schema and deterministic fixtures`. No push/deployment, screenshot or fabricated transcript export; actual tool/chat outputs and saved artifacts are the evidence.
+- Final observed working-tree scope before this completion append: modified AGENTS.md (external addition preserved), README.md, docs/evidence/session-log.md and package.json; new .gitattributes, scripts/check-seed.mjs, scripts/demo-expected.json, scripts/generate-seed.mjs, scripts/test-db.mjs, supabase/ and tests/. Package-lock and src unchanged. Stop after M2.

@@ -33,3 +33,16 @@ Test radius boundaries, duplicate alerts, unavailable donors, response concurren
 - Keep browser configuration to the Supabase URL/publishable key. Ignore local credentials, secret keys, test tokens and browser auth state; prepare external configuration for human action without committing it.
 - Follow each milestone's definition of done in docs/implementation-plan.md. Use targeted SQL/API/browser checks that exercise real behavior; commands in plans are proposals until run. Do not mark a milestone complete with unresolved correctness/security failures.
 - Append session evidence with operator-confirmed model/effort/rationale, human decisions, actual outputs/checks and real Git status/hash when available. Retain earlier evidence and distinguish planned deliverables from generated files. Prepare small meaningful commits; do not push or publish without authorization.
+
+## Usage Efficiency
+
+- Read only documents relevant to the current milestone.
+- Do not reread the entire historical session log unless necessary.
+- Use targeted file searches instead of full repository scans.
+- Preserve approved architectural decisions.
+- Avoid redundant verification commands.
+- Retain all essential correctness, security and medical safety checks.
+- Append concise session evidence without rewriting previous entries.
+- Keep final responses concise and reference generated artifacts.
+- Do not introduce features outside the authorized milestone.
+- Stop once the milestone's definition of done is satisfied.
