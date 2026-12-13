@@ -2,9 +2,9 @@
 
 Emergency blood donor coordination — hackathon prototype using synthetic donors and simulated dispatch. Not for clinical or emergency use.
 
-## Current status — Stage 4, M3
+## Current status — Stage 4, M4
 
-M2 is approved. M3 adds real local sign-in/sign-out, database-authorized coordinator/donor access and sanitized read operations to the approved visual foundation. The constrained schema and 500 deterministic fictional donors are included. Dispatch, response actions, scheduling and collection workflows remain later milestones. Approved planning documents remain in docs/.
+M3 is approved. M4 adds transactional matching, request/donor lifecycle, simulated staff screening/collection and a deterministic manual clock/reset through database RPCs and typed wrappers. The frontend remains the approved M3 read-only interface; final controls are M6 and Cron is M5. The constrained schema and 500 fictional donors are preserved. Approved planning documents remain in docs/.
 
 ## Run locally
 
@@ -45,3 +45,7 @@ Versioned schema migrations and deterministic synthetic fixtures are under [supa
 ## M3 local authentication
 
 See [local Auth setup and security verification](docs/local-auth.md) for provisioned account mapping and `npm.cmd run test:auth -- --confirm-disposable`. The app supports real sign-in/sign-out and authorized reads; request and donor response actions remain disabled. Hosted setup requires separate authorization.
+
+## M4 transactional lifecycle
+
+See [local lifecycle setup and verification](docs/local-lifecycle.md). Run `npm.cmd run test:lifecycle -- --confirm-disposable` for production matching, manual-clock scenarios and real-session security checks; it includes generated types, build/typecheck and earlier SQL/Auth regression. Reset requires explicit private operator opt-in in a dedicated synthetic demo. No Cron, hosted setup or final UI controls are included.

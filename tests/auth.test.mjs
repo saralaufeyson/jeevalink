@@ -115,4 +115,5 @@ export async function runAuthChecks({status,sql,root,workdir,run}) {
   try { if(process.env.JEEVALINK_M3_BROWSER_SCRIPT) {
     await run(process.execPath,[process.env.JEEVALINK_PLAYWRIGHT_RUNNER,process.env.JEEVALINK_M3_BROWSER_SCRIPT],{env:{JEEVALINK_BROWSER_INPUT:browserInput},timeout:180000});
   } } finally { await unlink(browserInput); }
+  return {users,rpc,call};
 }

@@ -749,3 +749,117 @@ model gpt6 astra - reasonng high
 - Earlier passing typecheck/build and seven seed tests remain applicable; subsequent changes were test harness/documentation only. No redundant application rebuild was required. Generated public types use the same tested schema.
 - Actual result: M3 authentication, database-authorized roles, sanitized reads, mapping/runbook and security verification complete. **No mandatory verification blocker or human intervention remains for M3.** To use a persistent local workspace, follow docs/local-auth.md to provision fictional accounts and supply public configuration; disposable test accounts were removed. Hosted configuration and all later milestones remain unperformed. Deferred M6 visual feedback is preserved.
 - No commit created, push or deployment. HEAD remains `e0eeb54cd7a6ce80bbcee74fc126cd146cef0fe5`. Suggested commit: `feat: enforce demo authentication and authorized data access`. Working tree contains the M3 files listed above plus the updated `.env.example`; approved baseline documents, AGENTS.md, M2 migrations and package-lock.json remain unchanged. Stop after M3.
+
+## 2026-12-12 — Stage 4 / M4: Transactional matching, lifecycle and manual clock
+
+- Human decision: **M3 reviewed and approved**, based on recorded verification; no corrective changes. M4 only authorized; Cron/M5, final M6 UI and hosted configuration excluded.
+- Operator-confirmed model: **gpt 6 astra**; reasoning effort: **high**. Rationale: “M4 involves complex state transitions, transactional database operations, idempotency, geographical matching, expiration handling and recovery logic. Errors here would affect the core application functionality.” Runtime selection is not independently observable; no other model setting inferred.
+- Starting repository state: clean; HEAD `dd934e0658bfd0acfc1821f04643e075835216b2`, `feat: enforce demo authentication and authorized data access`. This M3 commit was observed, not created by this session. Actual workspace remains the renamed JeevaLink folder; no global Git configuration changed.
+
+### User prompt (verbatim)
+
+```text
+Read AGENTS.md and the relevant sections of docs/design.md, docs/implementation-plan.md and the latest session evidence.
+
+M3 has been reviewed and approved based on recorded verification results. No corrective changes are required.
+
+Continue Stage 4 — Build.
+
+Execute M4 — Transactional matching, lifecycle and manual clock, as defined in the approved implementation plan.
+
+Implement:
+
+1. Production SQL Haversine distance calculation with canonical integer distance and stable ordering.
+2. Donor eligibility filtering using the approved matching predicates.
+3. Transactional request creation and initial 3 km dispatch.
+4. Search expansion through 3, 5 and 10 km.
+5. Donor acceptance, decline, withdrawal and availability changes.
+6. Automatic pause when sufficient volunteers accept.
+7. Search recovery after screening failure, withdrawal or commitment expiry.
+8. Separate simulated screening and collection operations.
+9. Request cancellation, exhaustion, expiry and fulfilment.
+10. Manual demo clock and deterministic reset.
+11. Typed frontend API wrappers for the approved mutation RPCs.
+12. Minimal transactional activity logging.
+
+Preserve the approved security and correctness controls:
+
+- Shared transaction lock.
+- Database-authorized roles and ownership checks.
+- Existing constraints and RLS policies.
+- Idempotent request creation and mutation retries.
+- Duplicate-alert prevention.
+- Cross-request donor reservation.
+- Generation-token protection against stale writes.
+- Database-authoritative time.
+- Separation of volunteer acceptance, screening and actual simulated collection.
+
+Use the existing deterministic fixtures. Do not hardcode donor IDs into production matching logic.
+
+Verify the complete manual-clock scenario:
+
+- Initial 3 km search finds zero qualifying donors.
+- 5 km expansion alerts A and B only.
+- Two acceptances pause expansion.
+- Advancing time while paused does not trigger another wave.
+- Screening failure or withdrawal resumes recruitment.
+- 10 km expansion alerts C without duplicate alerts.
+- Staff-recorded screening and collection fulfil the request.
+- Reset reproduces the scenario and preserves account mappings.
+
+Run the relevant SQL, real-session API, lifecycle, authorization and regression checks required by the M4 definition of done. Include expiry boundaries, retries, cancellation, stale generation and unauthorized mutations.
+
+Reuse existing disposable Supabase tooling. Follow the Usage Efficiency instructions in AGENTS.md. Avoid redundant execution, unnecessary dependencies and repeated full-document reads.
+
+Do not implement Cron scheduling, M5 or the final M6 UI. Keep hosted configuration untouched.
+
+Record M3 approval, actual model settings, reasoning rationale, implementation decisions, corrections, verification results, Git status and unresolved issues in docs/evidence/session-log.md.
+
+Report actual results and a suggested commit message.
+
+Stop after M4. Do not claim completion if mandatory correctness or security checks remain blocked.
+
+---
+
+model gpt 6 astra , high , **Rationale:** M4 involves complex state transitions, transactional database operations, idempotency, geographical matching, expiration handling and recovery logic. Errors here would affect the core application functionality.
+```
+
+### Implementation decisions and actual files
+
+- Read AGENTS.md, relevant approved design/plan/requirements and evidence instructions/latest M3 results. Reused Node/npm, Docker 29.0.1, cached pinned CLI 3.5.0, container psql and existing Supabase JS. No new dependencies, subagents, external messaging or hosted setup.
+- New `supabase/migrations/20261212000200_lifecycle.sql`: Haversine/candidate helpers, wave dispatch, expiry/recompute/closure, nine authorized mutation RPCs and explicit execution grants. Reuses existing constraints, private/public tables, active-reservation index and transaction lock. No donor IDs in production matching. Existing migrations and canonical seed remain unchanged.
+- Every ordinary mutation acquires the shared lock, checks database role/generation and settles due events at authoritative time. All expiry/reservation releases precede scans. Manual +60 seconds visits intermediate due boundaries; live manual fallback advances at most one wave per request. No Cron installed.
+- Added private `demo_enabled` flag, default false, to require explicit operator opt-in for reset. Kept opt-in out of the seed; only the disposable test enables it automatically. Reset clears shared domain history, reuses the original restorer, preserves Auth/profile/donor mappings and rotates generation.
+- Same-result response/screening/collection retries preserve recorded state; changed results reject. Creation uses a stable key plus full input equality; clock/reset use compare-and-set. Failed SQL/API actions roll back both due settlement and the action. No command queue/idempotency service.
+- New `src/lib/mutations.ts`: generated-type-based wrappers and safe error messages, with no UI controls/client matching/client-selected roles. Generation, expected clock and creation key remain caller-owned retry inputs.
+- New `supabase/tests/004_matching_security.sql` and `tests/lifecycle.test.mjs`: production matching/grant checks and real-session lifecycle/authorization scenarios. Extended `scripts/test-db.mjs`, `tests/auth.test.mjs` and package.json to reuse M3 identities/regressions within one disposable stack, generate types and build before lifecycle checks. Public database types are regenerated from the migrated database.
+- New `docs/local-lifecycle.md`: local reset opt-in, RPC contract, retry/deadline semantics, verification command and manual walkthrough. Existing visual foundation and deferred M6 feedback remain unchanged.
+
+### Observed checks and corrections so far
+
+- `node --check scripts/test-db.mjs`, `node --check tests/auth.test.mjs`, `node --check tests/lifecycle.test.mjs`: passed at initial implementation checkpoint. Initial `git diff --check`: passed with Windows line-ending warnings only.
+- First `npm.cmd run test:lifecycle -- --confirm-disposable` on `jeevalink_m4_test_0451d6c6a522` exited 1 during migration bootstrap; no SQL/API pass claimed. Cleanup removed that stack. Inspection found a missing parenthesis in the Haversine SQL expression; corrected before a new disposable replay. The runner now includes only SQL error lines from captured quiet CLI stdout, preserving withheld credentials.
+- Final test outcomes, corrections and completion status follow only after actual execution.
+
+
+- Second disposable run (`jeevalink_m4_test_b8dc58b55a9f`) applied migrations, passed M2 SQL integrity/restoration, M3 grants/Auth/security and frontend credential scan, and generated types/build/typecheck successfully (73 modules; unchanged M3 bundle). The first real reset failed with SQLSTATE 21000: `DELETE requires a WHERE clause`. Cleanup succeeded. Added explicit PK predicates to reset deletions and evolved the original generated restorer through guarded function-definition replacement in the new migration; no protection was disabled, original migrations/payloads remain unchanged.
+- Tightened empty exhausted reopen to leave state/activity unchanged and suppress empty rescan summaries when no new wave/candidates exist. Added an exact activity-equality retry assertion. This is M4 retry correctness, not a new feature.
+- `npm.cmd run seed:check`: 7 passed, 0 failed. `git diff --exit-code HEAD -- AGENTS.md docs/design.md docs/implementation-plan.md package-lock.json supabase/seed.sql supabase/migrations/20261205000100_schema.sql supabase/migrations/20261205000200_seed_restoration.sql supabase/migrations/20261212000100_authorized_reads.sql`: exited 0. No baseline/dependency/fixture change.
+- Updated README current scope and supabase/README.md with the current M4 command and local runbook link. Public `src/lib/database.types.ts` regenerated from the real migrated local database; no hand-authored schema types.
+- Third replay (`jeevalink_m4_test_c6eecc0a743f`) passed reset, production matcher/default sets, all ring boundaries/ties, rounding and mutation grants. The first production create request failed with SQLSTATE 42702 (`r.id` ambiguous): process_due reused PL/pgSQL record names as SQL aliases. Renamed SQL aliases to req/offer/donor, preserving the logic; cleanup removed the failed stack. No complete-scenario pass was claimed from that run.
+
+### M4 completion — 2026-12-12, 17:44 IST
+
+- Final `npm.cmd run test:lifecycle -- --confirm-disposable` **exited 0** on `jeevalink_m4_test_e3cbe8721f08` (`%TEMP%\jeevalink-m2-6oJSCC`). Actual output: `PASS: M4 transactional lifecycle and real-session authorization.` and `PASS: M3 real Auth/API security checks and M2 constraint regression.` Cleanup reported the stack removed without backup. Temporary credential file absence was checked; only source/config copies remain in OS temp.
+- Production SQL matching passed default **3 km: zero; 5 km: A/B; 10 km: A/B/C**, inclusive ±1 m boundary fixtures, canonical rounding around half a metre, stable UUID ties, coincident/antipodal/missing coordinates and ordinary eligibility exclusions. Nine mutation entry points had the expected definer/search-path/grant configuration; all private helpers remained denied.
+- Both complete **screening-failure and withdrawal** walkthroughs passed through real independent coordinator/A/B/C tokens: empty initial wave, A/B only at +60, two acceptances pause with zero collection, no expansion at +120, recovery schedules +180, only C newly alerted, separate B/C passed screening and one-unit collection fulfil the request. Duplicate create keys/actions/collections did not duplicate alerts/activity; conflicting creation/collection retries and changing a final screening result were rejected.
+- Two concurrent identical clock submissions advanced **once**; the other returned stale_clock. Reset rotated generation, restored the fixed epoch/500 profiles/three anchors, preserved account mappings and left one reset summary. Reset with a stale generation and every ordinary mutation with stale generation rejected. Reset was verified disabled before explicit private operator opt-in.
+- Passed independent response-target versus units behavior, extra acceptance while paused, further recruitment when collected volunteers leave unmet units, cancellation without losing partial collection, final decline, **offer expiry at T+240**, exhausted reopening with a newly available ordinary fixture, and no-op empty/retried reopen activity.
+- Passed **default commitment expiry at T+660** and search recovery, request expiry winning over a simultaneous wave deadline, partial collection retention after expiry, availability/opt-out withdrawals and pending-offer closure, nonresurrection, cross-request reservation/other-offer closure and settlement of trusted operator restriction changes.
+- Passed every mutation's anonymous/wrong-role/unprovisioned checks, donor mapping/ownership, coordinator ownership, guessed IDs, invalid inputs, private helper denial and generation checks. M3 real-session profile/inbox isolation, metadata escalation denial, signup disabled, refresh/logout and credential absence checks also passed. No mocked JWTs substituted for local Auth sessions.
+- Manual +60 processing with isolated short-duration fixtures produced waves at **0/10/20 seconds** and settled intermediate expiry chronologically. Live manual fallback processed deliberately five-minute-overdue work with only one expansion, then no immediate second expansion. These are internal/manual fallback results; no unattended Cron claim or M5 concurrency suite.
+- The runner generated actual public database types, then `npm run build` passed with strict TypeScript checks: Vite 8.4.1, 73 modules, JS 461.04 kB / gzip 131.44 kB, CSS 14.61 kB / gzip 3.87 kB. The existing visual bundle is unchanged because mutation controls are deferred. `npm.cmd run seed:check` passed **7/7**. Final `git diff --check` passed with line-ending warnings only. No browser/screenshot test was rerun for unchanged M3 screens; no performance claim.
+- Final changed files: README.md, docs/evidence/session-log.md, package.json, scripts/test-db.mjs, generated src/lib/database.types.ts, supabase/README.md, tests/auth.test.mjs. New files: docs/local-lifecycle.md, src/lib/mutations.ts, supabase/migrations/20261212000200_lifecycle.sql, supabase/tests/004_matching_security.sql, tests/lifecycle.test.mjs. Approved design/plan/AGENTS.md, previous migrations, seed and dependency lock remain unchanged.
+- Actual output: **M4 complete; no mandatory correctness/security blocker or human intervention remains for this milestone.** Persistent local demo reset requires the documented operator opt-in; disposable verification performed it only locally. No hosted configuration, Cron, M5/final M6 UI, installation, commit, push or deployment. Existing M6 feedback remains deferred.
+- HEAD: `dd934e0658bfd0acfc1821f04643e075835216b2`; no session commit created. Suggested commit: `feat: implement deterministic dispatch and request lifecycle`. Stop after M4.
+

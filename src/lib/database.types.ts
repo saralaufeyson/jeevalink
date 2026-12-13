@@ -111,7 +111,13 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "get_coordinator_snapshot":
+            "advance_clock":
+{ Args: { "p_expected_now": string,"p_generation": string }; Returns: string
+                           },
+"create_request":
+{ Args: { "p_blood_group": string,"p_create_key": string,"p_facility_id": string,"p_generation": string,"p_response_target": number,"p_units": number,"p_urgency": string }; Returns: string
+                           },
+"get_coordinator_snapshot":
 { Args: { "p_request_id"?: string }; Returns: {
               "active_volunteers": number,"activity": Json,"blood_group": string,"collected_total": number,"created_at": string,"current_wave": number,"expires_at": string,"facility_id": string,"facility_label": string,"id": string,"next_wave_at": string,"pending_offers": number,"response_target": number,"responses": Json,"screened_passed": number,"status": string,"units_required": number,"urgency": string,"waves": Json
             }[]
@@ -125,6 +131,27 @@ isOneToOne: false
 { Args: Record<PropertyKey, never>; Returns: {
               "alerts": Json,"alias": string,"available": boolean,"blood_group": string,"opted_in": boolean
             }[]
+                           },
+"process_due_now":
+{ Args: { "p_generation": string }; Returns: string
+                           },
+"record_collection":
+{ Args: { "p_alert_id": string,"p_generation": string,"p_units": number }; Returns: number
+                           },
+"request_action":
+{ Args: { "p_action": string,"p_generation": string,"p_request_id": string }; Returns: string
+                           },
+"reset_demo":
+{ Args: { "p_expected_generation": string,"p_mode": string }; Returns: string
+                           },
+"respond":
+{ Args: { "p_action": string,"p_alert_id": string,"p_generation": string }; Returns: string
+                           },
+"screen":
+{ Args: { "p_alert_id": string,"p_generation": string,"p_result": string }; Returns: string
+                           },
+"set_availability":
+{ Args: { "p_available": boolean,"p_generation": string,"p_opted_in": boolean }; Returns: undefined
                            }
           }
           Enums: {
