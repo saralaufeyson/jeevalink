@@ -863,3 +863,100 @@ model gpt 6 astra , high , **Rationale:** M4 involves complex state transitions,
 - Actual output: **M4 complete; no mandatory correctness/security blocker or human intervention remains for this milestone.** Persistent local demo reset requires the documented operator opt-in; disposable verification performed it only locally. No hosted configuration, Cron, M5/final M6 UI, installation, commit, push or deployment. Existing M6 feedback remains deferred.
 - HEAD: `dd934e0658bfd0acfc1821f04643e075835216b2`; no session commit created. Suggested commit: `feat: implement deterministic dispatch and request lifecycle`. Stop after M4.
 
+
+## Stage 4 — M5 session, 2026-12-13 (implementation and verification)
+
+### Human approval and operator settings
+
+- Human reviewed and approved M4 based on recorded verification results; no corrective changes required. M5 only is authorized. M6 UI feedback remains deferred.
+- Operator-confirmed model: **Gpt6 astra**; reasoning effort: **high**. Rationale: “Background scheduling and concurrent transactions introduce race conditions, duplicate execution risks and state consistency challenges. This requires careful reasoning and actual verification.” These are the operator's reported selections, not inferred runtime telemetry.
+- Prompt (verbatim; formatting-only normalization of the trailing HTML space):
+
+> Read AGENTS.md and the relevant M5 sections of the approved design, implementation plan and latest session evidence.
+>
+> M4 has been reviewed and approved based on recorded verification results. No corrective changes are required.
+>
+> Continue Stage 4 — Build.
+>
+> Execute M5 — Unattended scheduling and race checks.
+>
+> Implement:
+>
+> - Private tick_live() scheduler function using the existing M4 processing engine.
+> - Idempotent setup for exactly one named Supabase Cron job running every minute.
+> - Last successful execution timestamp and derived stalled status.
+> - Manual-mode isolation from live scheduling.
+> - Safe handling of overdue requests, expired commitments and delayed scheduler execution.
+>
+> Reuse existing matching and lifecycle functions. Do not duplicate business logic or introduce additional infrastructure.
+>
+> Preserve all existing transaction locks, constraints, authorization checks, generation protections and medical safety boundaries.
+>
+> Verify:
+>
+> 1. Actual scheduled 3 → 5 → 10 km progression without an open browser or manual processing calls.
+> 2. Repeated scheduler setup does not create duplicate jobs.
+> 3. Manual mode remains unaffected by Cron.
+> 4. Expired, cancelled and fulfilled requests do not receive new alerts.
+> 5. Delayed execution processes at most one next wave per request without a catch-up burst.
+> 6. Ten concurrent valid donor acceptances preserve accurate counts and reservations.
+> 7. Cross-request donor reservation races.
+> 8. Cancellation versus dispatch races.
+> 9. Availability changes versus dispatch races.
+> 10. Reset versus stale mutation races.
+> 11. Scheduler execution and stalled-status correctness.
+>
+> Use actual concurrent API requests and database state assertions rather than sequential simulations of concurrency.
+>
+> Reuse the disposable local Supabase environment and existing test tooling. Run relevant M2–M4 regressions, typecheck and production build without unnecessary repeated executions.
+>
+> Keep scheduler monitoring minimal. Do not introduce a queue, worker, Edge Function, external monitoring service or additional dependencies unless absolutely necessary and justified.
+>
+> Do not configure hosted Supabase or implement M6 UI.
+>
+> Follow the Usage Efficiency instructions in AGENTS.md.
+>
+> Record M4 approval, actual model settings, reasoning rationale, files, implementation decisions, debugging corrections, verification results, Git status and remaining limitations in docs/evidence/session-log.md.
+>
+> Stop after M5. Do not claim unattended scheduling works unless actual Cron execution has been observed and verified.
+>
+> ---
+>
+> Gpt6 astra, high
+>
+> **Rationale:** Background scheduling and concurrent transactions introduce race conditions, duplicate execution risks and state consistency challenges. This requires careful reasoning and actual verification.
+
+### Work and initial evidence
+
+- Read AGENTS.md, requirements, targeted approved M5 design/plan sections, evidence instructions and latest M4 evidence; inspected existing engine, read RPCs and disposable test tooling. Used local PowerShell/Node/SQL, real local Auth/REST tests and official Supabase/pg_cron documentation search. No subagents or browser automation.
+- Repository remains at the renamed local path `C:\Users\LAYASREE\Downloads\jeeva link\jeevalink`; supplied old BloodRoute cwd is stale. Used the actual path and approved elevated local commands. A sandbox Git read reported dubious ownership; the approved operator-context Git read succeeded without changing global Git configuration.
+- Initial worktree clean. Actual HEAD `ab2eab2a42ce824790b80272d03fe1949dad347c`, `feat: implement deterministic dispatch and request lifecycle`, records the human's committed M4 work. No commit created in this session.
+- Added a private invoker scheduler wrapper only; M4 processing and M3 health read are reused unchanged. Setup is a separate transactional operator SQL script, same postgres owner/named job, so migrations alone do not schedule work and earlier regressions can run without background interference.
+- Added M5 mode to the existing guarded disposable runner, with real API race barriers verified through pg_locks, controlled scheduler fault/delay checks, and a separate actual Cron observation phase. No new dependencies or public API changes.
+- `node --check tests/scheduler.test.mjs` and `node --check scripts/test-db.mjs`: passed. `npm.cmd run seed:check`: **7 passed, 0 failed**, committed payload reproduces exactly.
+- Started `npm.cmd run test:scheduler -- --confirm-disposable` on `jeevalink_m5_test_e9bb83dc9cee`, source-only temp workspace `%TEMP%\jeevalink-m2-IclZGf`. Results remain pending until observed; this entry makes no unattended-scheduling claim.
+
+- First M5 runner exited 1 **after all M2–M4 regressions and build/typecheck passed**. Scheduler setup itself succeeded, but the new test helper attempted `jobid::json`; PostgreSQL rejected the bigint cast. Corrected scalar serialization to `to_json(...)` for job IDs, counts and boolean assertions. This was a test harness error; no scheduler/business-logic change. The failed disposable stack was removed without backup.
+- Restarted the integrated verification on `jeevalink_m5_test_cb755b8f97bf` (`%TEMP%\jeevalink-m2-9RqGTH`). No pass is inferred from the first partial run.
+
+- Second run passed M2–M4 again, idempotent setup (same job ID), scheduler/Cron access denial, **10 observed concurrent lock waiters and 10 accepted reservations with zero collection**, and all four pairwise races with **2 observed waiters each**. Delayed tick, immediate retry/no-burst and injected failure rollback assertions passed. It then exited 1 on malformed dollar quoting in the exact two-minute health-boundary test. Removed an unnecessary JavaScript replacement that collapsed SQL `$$` to `$`; production SQL was unchanged. Cleanup removed the second stack. Actual Cron observation had not yet run.
+
+### M5 completion — 2026-12-13, 08:33 IST
+
+- Final `npm.cmd run test:scheduler -- --confirm-disposable` **exited 0** on `jeevalink_m5_test_3cf2f0cd0140` (`%TEMP%\jeevalink-m2-lzaTHK`). Actual output: `PASS: M5 actual Cron execution, scheduler isolation and concurrent API races.` Cleanup removed that stack without backup; a targeted `docker ps -a` check returned no remaining container for that project.
+- M2 constraints, deterministic 500-donor restoration and default radius sets passed. M3 real-session authentication, role/ownership/inbox isolation, anonymous/guessed-ID/private-helper denial, metadata escalation prevention, disabled signup, refresh/logout and credential absence checks passed. All M4 matching, manual recovery, expiry boundaries, lifecycle retries, cancellation, authorization and stale-generation regressions passed.
+- Build includes strict TypeScript checks: both passed; Vite 8.4.1 transformed 73 modules. Actual assets: JS **461.04 kB / gzip 131.44 kB**, CSS **14.61 kB / gzip 3.87 kB**. Public database types were regenerated from the actual database and remained byte-identical to HEAD. No frontend/browser changes or screenshot tests; the existing M6 feedback remains deferred.
+- Repeated scheduler setup returned **job ID 1** both times, with one active named every-minute postgres-owned job. Browser and service roles cannot execute tick_live or use the Cron schema. The new function remains private/invoker-only with empty search_path.
+- Race evidence: **10 simultaneously observed advisory-lock waiters** for ten real independent donor access tokens; all ten accepted, exactly ten reservations and acceptance audit rows, paused request, zero collected units. Each pairwise test observed **2 simultaneous waiters** before releasing the lock. Cross-request acceptance produced one winner/one already_committed rejection and closed the competing offer; cancellation/dispatch left no actionable offers or later waves; availability/dispatch left B pending and A non-actionable; reset/stale acceptance left an empty new generation, rejected a stale retry and preserved all ten mappings/500 fixtures.
+- Controlled scheduler checks passed: five-minute-overdue work advances only one wave with its next deadline relative to processing time; immediate repeat does not advance again; injected failure before heartbeat rolls back both wave processing and success timestamp; retry succeeds. Expired commitments release reservations and resume recruitment. Health reads passed no-success, recent-success, older-than-two-minutes, exact two-minute boundary and manual-null cases.
+- **Actual Cron manual-mode run passed:** settings, logical clock, requests, waves, alerts and activity were unchanged, including last-success timestamp. This was an observed scheduled invocation, not a direct function call.
+- **Actual unattended live proof passed:** no browser or mutation/processing call ran during observation; only read-only SQL/API polling. Default F1/O-negative waves:
+  - 3 km creation: **2026-12-13 02:58:07.257198 UTC**, zero alerts.
+  - 5 km scheduled: **03:00:00.077460 UTC**, A/B only; successful Cron run **3**, start **03:00:00.065300**, end **03:00:00.246375**.
+  - 10 km scheduled: **03:02:00.089535 UTC**, only C newly added, exactly three distinct A/B/C alerts; successful Cron run **5**, start **03:02:00.076028**, end **03:02:00.194367**.
+  - Runs **2** (02:59) and **4** (03:01) also succeeded without premature expansion. Each expansion timestamp was asserted inside its successful Cron execution. Last success was **03:02:00.191309 UTC**, inside run 5, with stalled=false.
+  - Cancelled, fulfilled and expired examples each retained only their initial wave; their combined alert count remained one (the pre-fulfilment offer), proving no new alerts. The overdue request became expired through Cron.
+- Final `git diff --check` passed (line-ending warnings only). `git diff --exit-code HEAD --` approved AGENTS/design/plan, dependency lock, seed, all previous migrations and generated public types exited 0. Original matching/lifecycle functions and medical safety boundaries are unchanged.
+- Actual Git state: six modified tracked files — README.md, docs/evidence/session-log.md, docs/local-lifecycle.md, package.json, scripts/test-db.mjs, supabase/README.md; four new files — docs/local-scheduler.md, supabase/migrations/20261213000100_scheduler.sql, supabase/scheduler.sql, tests/scheduler.test.mjs. HEAD remains `ab2eab2a42ce824790b80272d03fe1949dad347c`; no new commit, push or deployment.
+- Actual output: **M5 complete. No mandatory local verification blocker or human action remains.** No hosted service was configured, no dependencies added, and M6 was not started. Hosted Cron operation still needs separately authorized configuration and verification before release. Minute granularity and timestamp alignment yielded approximately 113 then 120 seconds between these live waves; these results are not a latency guarantee. Lock contention/downtime can delay a tick; the three-second timeout and next-run retry remain intentional. Local race checks are not a production load-capacity claim.
+- Suggested commit: `feat: add database-driven wave scheduling and concurrency checks`. Stop after M5.

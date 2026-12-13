@@ -2,9 +2,9 @@
 
 Emergency blood donor coordination — hackathon prototype using synthetic donors and simulated dispatch. Not for clinical or emergency use.
 
-## Current status — Stage 4, M4
+## Current status — Stage 4, M5
 
-M3 is approved. M4 adds transactional matching, request/donor lifecycle, simulated staff screening/collection and a deterministic manual clock/reset through database RPCs and typed wrappers. The frontend remains the approved M3 read-only interface; final controls are M6 and Cron is M5. The constrained schema and 500 fictional donors are preserved. Approved planning documents remain in docs/.
+M4 is approved. M5 adds private database scheduling and real concurrent-request checks, reusing the transactional lifecycle engine. The frontend remains the approved M3 read-only interface; final controls are M6. The constrained schema, 500 fictional donors and medical safety boundaries are preserved. Approved planning documents remain in docs/.
 
 ## Run locally
 
@@ -49,3 +49,6 @@ See [local Auth setup and security verification](docs/local-auth.md) for provisi
 ## M4 transactional lifecycle
 
 See [local lifecycle setup and verification](docs/local-lifecycle.md). Run `npm.cmd run test:lifecycle -- --confirm-disposable` for production matching, manual-clock scenarios and real-session security checks; it includes generated types, build/typecheck and earlier SQL/Auth regression. Reset requires explicit private operator opt-in in a dedicated synthetic demo. No Cron, hosted setup or final UI controls are included.
+## M5 unattended scheduling
+
+See [local scheduler setup and verification](docs/local-scheduler.md). Run `npm.cmd run test:scheduler -- --confirm-disposable` for M2–M4 regressions, concurrent real-token races and observed minute-based Cron progression. Job setup is a separate operator-only SQL script; applying the migration alone does not enable a job. No hosted setup or M6 UI is included. Actual verification results are recorded in the session log.

@@ -1,6 +1,6 @@
 # Codex evidence pack
 
-The supplied challenge document specifies a public repository with commit history and AGENTS.md, a Codex Evidence Pack of stages/models, and a live URL or runnable release. It names Understand and Automate as endpoints but does not enumerate intermediate stages. Confirm official labels before final submission.
+The supplied challenge document specifies a public repository with commit history and AGENTS.md, a Codex Evidence Pack of stages/models, and a live URL or runnable release. The operator has confirmed these official lifecycle names for future evidence: **Understand, Plan, Build, Test, Review, Document, Ship and Automate**. Treat historical Design work as part of Plan, preserving its original records.
 
 For every real Codex session, append a record to session-log.md:
 - Date/time and lifecycle stage

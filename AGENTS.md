@@ -46,3 +46,6 @@ Test radius boundaries, duplicate alerts, unavailable donors, response concurren
 - Keep final responses concise and reference generated artifacts.
 - Do not introduce features outside the authorized milestone.
 - Stop once the milestone's definition of done is satisfied.
+## Evidence lifecycle names
+
+Use the operator-confirmed lifecycle names for new evidence: Understand, Plan, Build, Test, Review, Document, Ship and Automate. Historical Design work belongs under Plan; preserve existing session records and approvals. Milestones M1–M6 remain within Build unless the operator explicitly starts another lifecycle stage.

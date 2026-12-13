@@ -36,7 +36,7 @@ Call the typed wrappers in src/lib/mutations.ts. Every ordinary mutation require
 | record_collection | owned request alert; positive units | Once-only units; identical retry succeeds, changed units rejects. |
 | request_action | owned request ID; cancel/reopen | Current request status. |
 | advance_clock | expected logical timestamp | Exactly +60 seconds; stale/concurrent duplicate rejects. |
-| process_due_now | no additional inputs | Live authoritative processing time; manual mode rejects. No scheduler is installed. |
+| process_due_now | no additional inputs | Live authoritative processing time; manual mode rejects. M5 scheduler setup is separate. |
 | reset_demo | expected generation; manual/live mode | New generation. Retry with the previous generation rejects without resetting again. |
 
 Role/ownership, generation, state and deadline checks run in the database under the shared transaction lock. Public table writes and private helper execution remain denied. Wrong IDs/owners receive generic forbidden errors. Errors distinguish stale generation/clock, conflicting retry, invalid state/input/units, already committed, wrong mode, disabled demo and retryable lock contention. Due settlement and requested action commit together; a rejected transaction rolls both back, but cannot accept an overdue offer.

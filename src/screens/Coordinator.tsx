@@ -1,11 +1,14 @@
-import type { CoordinatorRequest } from '../lib/api'
-import Icon from '../components/Icon'
-import MapPlaceholder from '../components/MapPlaceholder'
-
-export default function Coordinator({ requests }: { requests: CoordinatorRequest[] }) {
-  return <>
-    <section className="page-intro"><div><p className="eyebrow">Coordinator workspace</p><h1>Closer connections.<br /><span>Clearer coordination.</span></h1><p className="intro-copy">A calm space to coordinate requests and volunteer responses.<br className="desktop-break" /> Explore the foundation before the first connection.</p></div><div className="intro-action"><button className="button primary" disabled aria-describedby="create-unavailable"><Icon name="plus" size={18} />New request</button><p id="create-unavailable">Request creation is not connected yet.</p></div></section>
-    <div className="workspace-grid"><MapPlaceholder /><aside className="request-panel card" aria-labelledby="request-heading"><div className="section-label"><span className="eyebrow">Your workspace</span><Icon name="inbox" size={19} /></div><h2 id="request-heading">Your requests</h2>{requests.length === 0 ? <><div className="empty-orbit"><Icon name="heart" size={30} /></div><p className="empty-title">No requests yet</p><p className="empty-description">No requests are associated with your account.</p></> : <ul className="read-list">{requests.map(request => <li key={request.id}><a className="text-link" href={`?view=request&id=${request.id}`}>{request.facility_label}</a><p>{request.blood_group} · {request.status}</p><p>Active volunteers: {request.active_volunteers} / {request.response_target}</p><p>Collected units: {request.collected_total} / {request.units_required}</p></li>)}</ul>}<div className="panel-note"><Icon name="shield" size={18} /><span>Volunteer acceptance is separate from screening and collected units.</span></div></aside></div>
-    <section className="journey" aria-labelledby="journey-title"><div className="journey-intro"><span className="eyebrow">Designed with care</span><h2 id="journey-title">One clear path.<br />People at every step.</h2><p>Planned workflow · not active in this preview</p></div><ol className="journey-steps"><li><span className="step-number">01</span><div><h3>Create a request</h3><p>A coordinator defines the facility and need.</p></div></li><li><span className="step-number">02</span><div><h3>Connect with volunteers</h3><p>Simulated alerts expand from 3 to 5 to 10 km.</p></div></li><li><span className="step-number">03</span><div><h3>Confirm each step</h3><p>Staff record screening and collection separately.</p></div></li></ol></section>
+import { useState } from 'react'
+import type { Snapshot } from '../lib/api'
+import type { Actions } from '../hooks/useActions'
+import RadiusMap from '../components/RadiusMap'
+import RequestForm from '../components/RequestForm'
+import RequestSummary from '../components/RequestSummary'
+export default function Coordinator({ data, actions }: { data: Snapshot; actions: Actions }) {
+  const [facility, setFacility] = useState(data.facilities[0]?.id ?? '')
+  const latest = data.requests.find(r => r.facility_id === facility)
+  return <><section className="page-intro"><div><p className="eyebrow">Coordinator workspace</p><h1>Coordinate a request</h1><p className="intro-copy">Create a simulated request or follow volunteer responses.</p></div></section>
+    <div className="workspace-grid"><RadiusMap facilities={data.facilities} selected={facility} wave={latest?.current_wave} /><aside className="card form-panel"><RequestForm facilities={data.facilities} generation={data.settings.generation} actions={actions} onFacility={setFacility} /></aside></div>
+    <section className="request-section"><h2>Your requests</h2>{data.requests.length === 0 ? <div className="card empty-state"><h3>No requests yet</h3><p>Create a request to begin the 3 km search. No donors have been alerted.</p></div> : <div className="request-list">{data.requests.map(r => <article className="card summary-card" key={r.id}><RequestSummary request={r} /><a className="button secondary" href={'?view=request&id=' + r.id}>Open request</a></article>)}</div>}</section>
   </>
 }

@@ -37,3 +37,7 @@ Tooling references checked during M2: [Supabase CLI](https://supabase.com/docs/g
 ## Later migration verification
 
 M3 adds authorized reads; M4 adds locked lifecycle RPCs. The M2 instructions above describe the historical deny-all baseline. Use [M4 lifecycle verification](../docs/local-lifecycle.md) and `npm.cmd run test:lifecycle -- --confirm-disposable` for all current migrations and real-token checks. M4 adapts the existing fixture restorer with explicit deletion predicates for the API safe-update guard; its canonical payload/source and mapping preservation remain unchanged. Reset is disabled until the operator enables the private demo flag on a dedicated synthetic database.
+
+## M5 scheduler
+
+`20261213000100_scheduler.sql` adds only the private invoker `tick_live()`, with existing locking/time/processing and an atomic success timestamp. `scheduler.sql` separately enables pg_cron and idempotently sets the single operator-owned minute job. Existing authorized health reads are unchanged. See [M5 local verification](../docs/local-scheduler.md) for `npm.cmd run test:scheduler -- --confirm-disposable`, real concurrency barriers, actual Cron evidence and operator troubleshooting. No hosted configuration or final UI is performed.

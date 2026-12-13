@@ -16,7 +16,9 @@
     "seed:check": "node scripts/check-seed.mjs && node --test tests/seed.test.mjs",
     "test:db": "node scripts/test-db.mjs",
     "test:auth": "node scripts/test-db.mjs --auth",
-    "test:lifecycle": "node scripts/test-db.mjs --lifecycle"
+    "test:lifecycle": "node scripts/test-db.mjs --lifecycle",
+    "test:scheduler": "node scripts/test-db.mjs --scheduler",
+    "test:ui": "node scripts/test-db.mjs --ui"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",
