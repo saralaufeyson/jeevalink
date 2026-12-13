@@ -1,6 +1,5 @@
 import { spawn } from 'node:child_process';
 import { mkdtemp, mkdir, cp, readFile, writeFile, unlink } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
@@ -8,16 +7,16 @@ import { createServer } from 'node:net';
 import { readdir } from 'node:fs/promises';
 
 // No URL/container/project override: this runner can only target its own new local project.
-const uiMode = process.argv.includes('--ui');
-if (uiMode && (!process.env.JEEVALINK_M6_BROWSER_SCRIPT || !process.env.JEEVALINK_PLAYWRIGHT_RUNNER)) throw new Error('M6 requires the local Playwright runner and browser script paths.');
-const schedulerMode = process.argv.includes('--scheduler');
+const acceptanceMode = process.argv.includes('--acceptance');
+const uiMode = acceptanceMode || process.argv.includes('--ui');
+const schedulerMode = acceptanceMode || process.argv.includes('--scheduler');
 const lifecycleMode = schedulerMode || process.argv.includes('--lifecycle');
 const authMode = uiMode || lifecycleMode || process.argv.includes('--auth');
-if (process.argv.slice(2).filter(a => a !== '--auth' && a !== '--lifecycle' && a !== '--scheduler' && a !== '--ui').join(' ') !== '--confirm-disposable') throw new Error('Use npm run test:db -- --confirm-disposable. No other targets or arguments are accepted.');
+if (process.argv.slice(2).filter(a => a !== '--auth' && a !== '--lifecycle' && a !== '--scheduler' && a !== '--ui' && a !== '--acceptance').join(' ') !== '--confirm-disposable') throw new Error('Use npm run test:db -- --confirm-disposable. No other targets or arguments are accepted.');
 if (!process.env.npm_execpath) throw new Error('Run through npm run test:db so the pinned CLI can be invoked without shell interpolation.');
 const root = fileURLToPath(new URL('../', import.meta.url));
-const project = `jeevalink_${uiMode ? 'm6' : schedulerMode ? 'm5' : lifecycleMode ? 'm4' : authMode ? 'm3' : 'm2'}_test_${randomBytes(6).toString('hex')}`;
-const scratch = uiMode ? join(root, 'test-results', 'disposable') : tmpdir();
+const project = `jeevalink_${acceptanceMode ? 'm7' : uiMode ? 'm6' : schedulerMode ? 'm5' : lifecycleMode ? 'm4' : authMode ? 'm3' : 'm2'}_test_${randomBytes(6).toString('hex')}`;
+const scratch = join(root, 'test-results', 'disposable');
 await mkdir(scratch, { recursive: true });
 const workdir = await mkdtemp(join(scratch, 'jeevalink-m2-'));
 const container = `supabase_db_${project}`;
@@ -51,8 +50,9 @@ const usedPorts=new Set();
 while(usedPorts.size<3) usedPorts.add(await port());
 const [dbPort,shadowPort,apiPort]=[...usedPorts];
 await writeFile(join(workdir,'supabase','config.jsonc'),JSON.stringify({auth:{enabled:true,site_url:'http://127.0.0.1:5173',enable_signup:false,enable_anonymous_sign_ins:false,email:{enabled:true}},studio:{enabled:false},local_smtp:{enabled:false},analytics:{enabled:false},storage:{enabled:false},realtime:{enabled:false},edge_runtime:{enabled:false},project_id:project,api:{enabled:true,port:apiPort,schemas:['public'],auto_expose_new_tables:false},db:{port:dbPort,shadow_port:shadowPort,major_version:17,migrations:{enabled:true,schema_paths:[]},seed:{enabled:true,sql_paths:['./seed.sql']}}},null,2));
-console.log(`Disposable ${uiMode ? 'M6' : schedulerMode ? 'M5' : lifecycleMode ? 'M4' : authMode ? 'M3' : 'M2'} project: ${project}; CLI ${cliVersion}; ${workdir}`);
+console.log(`Disposable ${acceptanceMode ? 'M7' : uiMode ? 'M6' : schedulerMode ? 'M5' : lifecycleMode ? 'M4' : authMode ? 'M3' : 'M2'} project: ${project}; CLI ${cliVersion}; ${workdir}`);
 try {
+  if (acceptanceMode) await run(process.execPath,[process.env.npm_execpath,'run','seed:check']);
   if (authMode) {
     await cli(['start','--exclude','studio,storage-api,imgproxy,realtime,edge-runtime,logflare,vector,supavisor'],{quiet:true});
     console.log('Local Auth/API stack started (credentials withheld).');
@@ -93,7 +93,7 @@ try {
         }
         await writeFile(input,JSON.stringify({root,target,url:status.API_URL,key:status.PUBLISHABLE_KEY,
           users:Object.fromEntries(Object.entries(sessions.users).map(([name,u])=>[name,{email:u.email,password:u.password}]))}));
-        await run(process.execPath,[process.env.JEEVALINK_PLAYWRIGHT_RUNNER,process.env.JEEVALINK_M6_BROWSER_SCRIPT],{
+        await run(process.execPath,[join(root,'tests','browser.cjs')],{
           env:{JEEVALINK_BROWSER_INPUT:input},timeout:600000
         });
         console.log('PASS: M6 real-session browser walkthrough and focused UI checks.');
@@ -107,6 +107,11 @@ try {
       const { runSchedulerChecks } = await import('../tests/scheduler.test.mjs');
       await runSchedulerChecks({...sessions,status,sql,query,root,container});
       console.log('PASS: M5 actual Cron execution, scheduler isolation and concurrent API races.');
+      if (acceptanceMode) {
+        const {runAcceptanceChecks}=await import('../tests/acceptance.test.mjs');
+        await runAcceptanceChecks({...sessions,sql,query,root});
+        await run(process.execPath,[join(root,'tests','presentation.cjs')]);
+      }
     }
   } else {
   await cli(['db','start']);

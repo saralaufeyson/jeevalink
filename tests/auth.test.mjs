@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomBytes, randomUUID } from 'node:crypto';
-import { readFile, writeFile, unlink, readdir } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createClient } from '@supabase/supabase-js';
 
@@ -107,13 +107,5 @@ export async function runAuthChecks({status,sql,root,workdir,run}) {
   const refreshed=await users.b.client.auth.refreshSession();assert.equal(refreshed.error,null);assert.ok(refreshed.data.session.access_token);
   assert.equal((await users.b.client.auth.signOut({scope:'local'})).error,null);assert.equal((await users.b.client.auth.getSession()).data.session,null);
   console.log('PASS: independent real sessions, owner/inbox isolation, anonymous/guessed-ID/helper denial, metadata/role escalation denial, signup disabled, refresh and sign-out.');
-  // Temporary browser test inputs contain only ephemeral local demo credentials; never log/export them.
-  const browserInput=join(workdir,'browser-input.local.json');
-  await writeFile(browserInput,JSON.stringify({root,url,key,users:{coordinator:users.coordinator,a:users.a,unprovisioned:users.unprovisioned},requestId:r1},(k,v)=>['client','token'].includes(k)?undefined:v));
-  console.log(`Browser verification input prepared in the disposable workspace (values withheld).`);
-  // Browser verification is driven by the installed Playwright skill, not a new project dependency.
-  try { if(process.env.JEEVALINK_M3_BROWSER_SCRIPT) {
-    await run(process.execPath,[process.env.JEEVALINK_PLAYWRIGHT_RUNNER,process.env.JEEVALINK_M3_BROWSER_SCRIPT],{env:{JEEVALINK_BROWSER_INPUT:browserInput},timeout:180000});
-  } } finally { await unlink(browserInput); }
   return {users,rpc,call};
 }

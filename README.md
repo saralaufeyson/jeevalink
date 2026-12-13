@@ -2,9 +2,9 @@
 
 Emergency blood donor coordination — hackathon prototype using synthetic donors and simulated dispatch. Not for clinical or emergency use.
 
-## Current status — Build, M6
+## Current status — Test, M7
 
-M5 is approved. M6 connects coordinator request creation, Leaflet facility/radius maps, donor participation, separate simulated staff screening/collection, clock and confirmed reset to the existing authorized database APIs. All 500 donors remain fictional; acceptance never implies medical eligibility or collection. Actual verification outcomes are recorded in the session log.
+Build through M6 is approved and closed; feature scope is frozen. M7 verification is recorded in [the test report](docs/test-report.md). M6 connects coordinator request creation, Leaflet facility/radius maps, donor participation, separate simulated staff screening/collection, clock and confirmed reset to the existing authorized database APIs. All 500 donors remain fictional; acceptance never implies medical eligibility or collection. Actual verification outcomes are recorded in the session log.
 
 ## Run locally
 
@@ -56,3 +56,15 @@ See [local scheduler setup and verification](docs/local-scheduler.md). Run `npm.
 ## M6 end-to-end interface
 
 See [the local interface walkthrough](docs/local-interface.md) for the two-session deterministic demo and focused browser verification. Start with `npm run dev` after local Auth/database setup. The M6 runner uses the installed Playwright skill and its external temporary browser script; no new project dependency is required. No hosted setup, deployment or M7 acceptance work is included.
+
+## Reproducible acceptance tests
+
+Requires Node 22.14+, npm, Docker with Linux containers and network access for first-time images/browser downloads.
+
+```sh
+npm ci
+npm run test:browser:install
+npm run test:acceptance -- --confirm-disposable
+```
+
+The command creates and removes only its own local Supabase test project; no hosted credentials or service configuration are needed. See [commands, results and limits](docs/test-report.md).

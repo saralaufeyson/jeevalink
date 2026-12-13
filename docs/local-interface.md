@@ -36,14 +36,15 @@ Availability/opt-in, decline and withdrawal are donor actions. Coordinators can 
 
 ## Browser verification
 
-The M6 verification reuses the installed Playwright skill and an external temporary script, with no new npm dependency. On the implementation machine:
+Browser tests are repository-owned and use the pinned Playwright dependency. No installed agent skill, absolute user path or temporary test script is required.
 
-```powershell
-$env:JEEVALINK_PLAYWRIGHT_RUNNER = 'C:\Users\LAYASREE\.agents\skills\playwright\run.js'
-$env:JEEVALINK_M6_BROWSER_SCRIPT = Join-Path $env:TEMP 'playwright-test-jeevalink-m6.js'
-npm.cmd run test:ui -- --confirm-disposable
+```sh
+npm ci
+npm run test:browser:install
+npm run test:ui -- --confirm-disposable
+npm run test:presentation
 ```
 
-The runner requires both paths, creates its own local Supabase stack in ignored `test-results/disposable/` storage, runs schema/security/authentication checks, builds/typechecks, enables the existing scheduler, resets to manual mode, and starts a temporary loopback Vite server. It passes ephemeral credentials through a temporary file, then removes that file, server and stack. The browser script is machine-local per the skill's instructions; it is not a bundled portable test dependency.
+`test:ui` starts a newly generated local Supabase project, checks schema/security/authentication, builds, provisions ephemeral synthetic accounts, and runs the real-session walkthrough. `test:presentation` separately uses explicit sanitized-response fixtures and loopback port 5186; it does not verify backend behavior. Neither command accepts a hosted target. Screenshots are written under ignored `test-results/screenshots/`.
 
-Screenshots and actual outcomes belong in [session evidence](evidence/session-log.md). No hosted configuration, deployment or M7 acceptance/performance work is included.
+For the complete Test-stage acceptance run, prerequisites, timings and limitations, see [test report](test-report.md). The existing M6 session evidence remains historical; its machine-local harness limitation is superseded by the M7 tooling.

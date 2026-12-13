@@ -1,0 +1,112 @@
+{
+  "resets": 10,
+  "outcomes": [
+    {
+      "run": 1,
+      "recovery": "screening",
+      "status": "fulfilled",
+      "alerts": 3,
+      "collected": 2
+    },
+    {
+      "run": 2,
+      "recovery": "withdrawal",
+      "status": "fulfilled",
+      "alerts": 3,
+      "collected": 2
+    },
+    {
+      "run": 3,
+      "recovery": "screening",
+      "status": "fulfilled",
+      "alerts": 3,
+      "collected": 2
+    },
+    {
+      "run": 4,
+      "recovery": "withdrawal",
+      "status": "fulfilled",
+      "alerts": 3,
+      "collected": 2
+    },
+    {
+      "run": 5,
+      "recovery": "screening",
+      "status": "fulfilled",
+      "alerts": 3,
+      "collected": 2
+    },
+    {
+      "run": 6,
+      "recovery": "withdrawal",
+      "status": "fulfilled",
+      "alerts": 3,
+      "collected": 2
+    },
+    {
+      "run": 7,
+      "recovery": "screening",
+      "status": "fulfilled",
+      "alerts": 3,
+      "collected": 2
+    },
+    {
+      "run": 8,
+      "recovery": "withdrawal",
+      "status": "fulfilled",
+      "alerts": 3,
+      "collected": 2
+    },
+    {
+      "run": 9,
+      "recovery": "screening",
+      "status": "fulfilled",
+      "alerts": 3,
+      "collected": 2
+    },
+    {
+      "run": 10,
+      "recovery": "withdrawal",
+      "status": "fulfilled",
+      "alerts": 3,
+      "collected": 2
+    }
+  ],
+  "wave_operations": 20,
+  "wave_ms": [
+    77.62849999999162,
+    65.60060000000522,
+    49.429600000032224,
+    43.897600000025705,
+    44.811799999908544,
+    54.79400000011083,
+    26.190300000016578,
+    40.81309999991208,
+    25.856299999984913,
+    35.125,
+    25.672600000048988,
+    19.16950000007637,
+    31.303199999965727,
+    23.568399999989197,
+    81.75679999997374,
+    19.77760000003036,
+    19.879300000029616,
+    18.338800000026822,
+    19.438299999921583,
+    33.78049999999348
+  ],
+  "p95_ms": 77.62849999999162,
+  "reset_ms": [
+    100.16450000007171,
+    178.45850000006612,
+    94.061299999943,
+    112.31849999993574,
+    60.67290000000503,
+    37.58549999992829,
+    56.91300000005867,
+    51.0278999999864,
+    58.56339999998454,
+    68.15259999991395
+  ],
+  "conditions": "Local HTTP RPC including get_demo_settings + advance_clock; 500 donors; sequential operations, no deliberate lock contention; separate scheduler suite verifies races."
+}

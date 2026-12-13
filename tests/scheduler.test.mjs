@@ -8,7 +8,7 @@ import {createClient} from '@supabase/supabase-js';
 
 // Only called by the guarded, newly created disposable local stack runner.
 export async function runSchedulerChecks({rpc,users,status,sql,query,root,container}) {
-  assert.match(container,/^supabase_db_jeevalink_m5_test_[0-9a-f]{12}$/);
+  assert.match(container,/^supabase_db_jeevalink_m[57]_test_[0-9a-f]{12}$/);
   const q=v=>"'"+String(v).replaceAll("'","''")+"'";
   const facility='10000000-0000-4000-8000-000000000001';
   const donor=i=>'20000000-0000-4000-8000-'+String(i).padStart(12,'0');

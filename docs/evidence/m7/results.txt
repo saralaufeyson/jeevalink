@@ -1,0 +1,141 @@
+Disposable M7 project: jeevalink_m7_test_9b92eb677159; CLI 3.5.0; C:\Users\LAYASREE\Downloads\jeeva link\jeevalink\test-results\clean-m7\test-results\disposable\jeevalink-m2-cEImn4
+PASS: generated seed artifacts match the deterministic source.
+# tests 7
+# pass 7
+# fail 0
+# skipped 0
+NOTICE:  PASS: 500 unique synthetic donors
+NOTICE:  PASS: all eight blood groups
+NOTICE:  PASS: three fictional anchors
+NOTICE:  PASS: 3 km: zero qualifying donors
+NOTICE:  PASS: 5 km: A and B only
+NOTICE:  PASS: 10 km: A, B and C only
+NOTICE:  PASS: A/B/C canonical distances
+NOTICE:  PASS: all nine canonical ring boundary fixtures
+NOTICE:  PASS: initial manual clock
+NOTICE:  PASS: inclusive SQL 3 km boundary
+NOTICE:  PASS: inclusive SQL 5 km boundary
+NOTICE:  PASS: inclusive SQL 10 km boundary
+NOTICE:  PASS: SQL tie ordering by stable donor UUID
+NOTICE:  PASS: restoration 1: all donor fields and A/B/C mappings identical
+NOTICE:  PASS: restoration 1: facilities identical
+NOTICE:  PASS: restoration 1: eligibility identical
+NOTICE:  PASS: restoration 2: all donor fields and A/B/C mappings identical
+NOTICE:  PASS: restoration 2: facilities identical
+NOTICE:  PASS: restoration 2: eligibility identical
+NOTICE:  PASS: restoration 3: all donor fields and A/B/C mappings identical
+NOTICE:  PASS: restoration 3: facilities identical
+NOTICE:  PASS: restoration 3: eligibility identical
+NOTICE:  PASS: restoration 4: all donor fields and A/B/C mappings identical
+NOTICE:  PASS: restoration 4: facilities identical
+NOTICE:  PASS: restoration 4: eligibility identical
+NOTICE:  PASS: restoration 5: all donor fields and A/B/C mappings identical
+NOTICE:  PASS: restoration 5: facilities identical
+NOTICE:  PASS: restoration 5: eligibility identical
+NOTICE:  PASS: restoration 6: all donor fields and A/B/C mappings identical
+NOTICE:  PASS: restoration 6: facilities identical
+NOTICE:  PASS: restoration 6: eligibility identical
+NOTICE:  PASS: restoration 7: all donor fields and A/B/C mappings identical
+NOTICE:  PASS: restoration 7: facilities identical
+NOTICE:  PASS: restoration 7: eligibility identical
+NOTICE:  PASS: restoration 8: all donor fields and A/B/C mappings identical
+NOTICE:  PASS: restoration 8: facilities identical
+NOTICE:  PASS: restoration 8: eligibility identical
+NOTICE:  PASS: restoration 9: all donor fields and A/B/C mappings identical
+NOTICE:  PASS: restoration 9: facilities identical
+NOTICE:  PASS: restoration 9: eligibility identical
+NOTICE:  PASS: restoration 10: all donor fields and A/B/C mappings identical
+NOTICE:  PASS: restoration 10: facilities identical
+NOTICE:  PASS: restoration 10: eligibility identical
+NOTICE:  PASS: restoration preserves coordinator and donor profiles
+NOTICE:  PASS: fixture helper does not impersonate reset/time/generation lifecycle
+NOTICE:  PASS: invalid role rejected
+NOTICE:  PASS: invalid blood group rejected
+NOTICE:  PASS: real donor flag rejected
+NOTICE:  PASS: latitude out of range rejected
+NOTICE:  PASS: longitude out of range rejected
+NOTICE:  PASS: NaN coordinates rejected
+NOTICE:  PASS: infinite facility coordinate rejected
+NOTICE:  PASS: one donor per user mapping
+NOTICE:  PASS: unknown profile mapping rejected
+NOTICE:  PASS: settings singleton enforced
+NOTICE:  PASS: invalid clock mode rejected
+NOTICE:  PASS: restore refuses an existing request run
+NOTICE:  PASS: zero units rejected
+NOTICE:  PASS: over-limit units rejected
+NOTICE:  PASS: invalid response target rejected
+NOTICE:  PASS: other components rejected
+NOTICE:  PASS: invalid request state rejected
+NOTICE:  PASS: paused request cannot retain expansion deadline
+NOTICE:  PASS: third wave cannot retain expansion deadline
+NOTICE:  PASS: invalid request deadline rejected
+NOTICE:  PASS: nonpositive duration rejected
+NOTICE:  PASS: duplicate creation key rejected
+NOTICE:  PASS: duplicate wave rejected
+NOTICE:  PASS: wave/radius mismatch rejected
+NOTICE:  PASS: duplicate request/donor alert rejected
+NOTICE:  PASS: cross-request wave linkage rejected
+NOTICE:  PASS: invalid response rejected
+NOTICE:  PASS: negative distance rejected
+NOTICE:  PASS: empty offer lifetime rejected
+NOTICE:  PASS: pending offer cannot be screened
+NOTICE:  PASS: acceptance/screening required for collection
+NOTICE:  PASS: acceptance requires response and commitment times
+NOTICE:  PASS: acceptance never implies collection
+NOTICE:  PASS: cross-request active reservation rejected
+NOTICE:  PASS: failed screening releases unique reservation
+NOTICE:  PASS: failed screening cannot collect
+NOTICE:  PASS: collected participation cannot withdraw
+NOTICE:  PASS: collected participation cannot expire
+NOTICE:  PASS: unlisted audit keys rejected
+NOTICE:  PASS: free-text audit reason rejected
+NOTICE:  PASS: null audit values cannot bypass allowlist checks
+NOTICE:  PASS: only reset events may omit request
+NOTICE:  PASS: heartbeat audit noise rejected
+NOTICE:  PASS: shared transaction advisory lock held
+NOTICE:  PASS: lock helper restores caller timeout
+PASS: seed, restoration and schema integrity tests (all test mutations rolled back).
+NOTICE:  PASS: M3 least-privilege grants, private helper denial, RLS and definer search paths
+PASS: local administrative key, passwords and access tokens absent from frontend source and production bundle.
+PASS: independent real sessions, owner/inbox isolation, anonymous/guessed-ID/helper denial, metadata/role escalation denial, signup disabled, refresh and sign-out.
+NOTICE:  PASS: production matcher: empty 3 km
+NOTICE:  PASS: production matcher: 5 km A/B
+NOTICE:  PASS: production matcher: 10 km A/B/C
+NOTICE:  PASS: coincident, antipodal and missing coordinates
+NOTICE:  PASS: canonical rounding around half metre
+NOTICE:  PASS: production inclusive 3 km
+NOTICE:  PASS: production inclusive 5 km
+NOTICE:  PASS: production inclusive 10 km
+NOTICE:  PASS: production stable UUID tie order
+PASS: M4 production distance, matching predicates and mutation grants.
+NOTICE:  PASS: production group/availability/opt-in/restriction/missing/outside exclusions
+PASS: complete manual screening recovery, CAS advance, pause, C-only expansion, screening/collection and retries.
+PASS: complete manual withdrawal recovery, CAS advance, pause, C-only expansion, screening/collection and retries.
+PASS: independent response target, extra acceptance, partial collection/cancellation, decline, exact offer expiry and explicit exhausted reopen.
+PASS: default commitment expiry, recovery, request deadline priority and partial collection retention.
+PASS: availability/opt-out, nonresurrection, cross-request reservation and operator restriction settlement.
+PASS: every mutation role boundary, ownership, guessed IDs, private helpers and stale generations.
+PASS: chronological manual clock, live manual fallback without burst, deterministic final reset.
+PASS: M4 transactional lifecycle and real-session authorization.
+PASS: M3 real Auth/API security checks and M2 constraint regression.
+PASS: real sign-in, invalid credentials, keyboard skip navigation, desktop controls and connected banner removal.
+PASS: browser-only 0 -> A/B -> paused -> failed screening -> C -> separate simulated collections -> fulfilled; lost confirmation retry and denied write handled.
+PASS: five-second polling, narrow coordinator layout, touch targets and usable request details after tile failure.
+PASS: reset reproduction, availability/decline/withdrawal, stale generation rejected, donor route denial, unprovisioned account, logout polling cleanup and sanitized network data.
+PASS: M6 real-session browser walkthrough and focused UI checks.
+PASS: identical named job ID after repeated setup; private scheduler and Cron access denied.
+Observed 10 overlapping database transactions: ten independent valid donor acceptances
+PASS: ten acceptances preserve counts/reservations with zero collection.
+Observed 2 overlapping database transactions: same donor accepts two requests
+Observed 2 overlapping database transactions: cancellation versus dispatch
+Observed 2 overlapping database transactions: availability change versus dispatch
+Observed 2 overlapping database transactions: reset versus stale acceptance
+PASS: cross-request reservation, cancellation, availability and reset/generation races.
+PASS: delayed tick has no catch-up burst; failure rollback/retry, commitment expiry and stalled health.
+PASS: actual scheduled invocation left manual clock, heartbeat and all domain rows unchanged.
+Observed actual scheduled 5 km wave: A/B only.
+PASS: unattended 3 -> 5 -> 10 km; terminal requests unchanged; successful execution and health agree.
+PASS: M5 actual Cron execution, scheduler isolation and concurrent API races.
+PASS: ten consecutive deterministic full scenarios, both recovery variants, preserved mappings, all 497 nonparticipants unalerted and p95 target.
+PASS: focused fixture UI checks — zero-acceptance copy, selected marker, clock placement, pending/failed/collected statuses, historical response, independent panel sizing, keyboard timeline scrolling, desktop/mobile and donor presentation.
+Removed disposable stack jeevalink_m7_test_9b92eb677159. Temporary source-only workspace retained: C:\Users\LAYASREE\Downloads\jeeva link\jeevalink\test-results\clean-m7\test-results\disposable\jeevalink-m2-cEImn4
