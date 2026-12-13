@@ -15,7 +15,7 @@ export default function RequestForm({ facilities, generation, actions, onFacilit
     event.preventDefault()
     pending.current ??= { p_facility_id: facility, p_blood_group: group, p_units: units, p_response_target: target, p_urgency: urgency, p_create_key: crypto.randomUUID(), p_generation: generation }
     setAttempted(true)
-    void actions.run(() => createRequest(pending.current!), id => window.location.assign('?view=request&id=' + id))
+    void actions.run(() => createRequest(pending.current!), id => window.location.assign('?view=request&id=' + id), code => { if (code === 'invalid_input') { pending.current = null; setAttempted(false) } })
   }
   return <form className="request-form" onSubmit={submit}><h2>New simulated request</h2><p className="muted">Choose a fictional facility and recruitment target.</p>
     <fieldset disabled={attempted || actions.busy}><label>Facility<select value={facility} onChange={e => { setFacility(e.target.value); onFacility(e.target.value) }}>{facilities.map(f => <option key={f.id} value={f.id}>{f.label}</option>)}</select></label>

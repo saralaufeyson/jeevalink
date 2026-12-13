@@ -17,7 +17,9 @@ if (process.argv.slice(2).filter(a => a !== '--auth' && a !== '--lifecycle' && a
 if (!process.env.npm_execpath) throw new Error('Run through npm run test:db so the pinned CLI can be invoked without shell interpolation.');
 const root = fileURLToPath(new URL('../', import.meta.url));
 const project = `jeevalink_${uiMode ? 'm6' : schedulerMode ? 'm5' : lifecycleMode ? 'm4' : authMode ? 'm3' : 'm2'}_test_${randomBytes(6).toString('hex')}`;
-const workdir = await mkdtemp(join(tmpdir(), 'jeevalink-m2-'));
+const scratch = uiMode ? join(root, 'test-results', 'disposable') : tmpdir();
+await mkdir(scratch, { recursive: true });
+const workdir = await mkdtemp(join(scratch, 'jeevalink-m2-'));
 const container = `supabase_db_${project}`;
 const cliVersion = '3.5.0';
 function run(command, args, { input, quiet = false, timeout = 600_000, env = {} } = {}) {

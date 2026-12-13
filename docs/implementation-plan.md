@@ -125,6 +125,8 @@ Execute M1 -> M2 -> M3 -> M4 -> M5 -> M6 -> M7 -> M8 only after a later instruct
 
 ### M7 — Integration acceptance and reproducibility evidence
 
+- **Mandatory reproducibility task (M6 reviewer follow-up):** replace the machine-local Playwright skill/temporary harness dependency with a repository-owned, documented clean-checkout browser test setup. Preserve the real-session walkthrough and focused presentation checks; verify them without operator-specific paths or preinstalled skill packages. This is deferred work for M7, not started during M6 corrections.
+
 - **Tasks and dependencies:** M6. Replay migrations/seed from scratch in an isolated database; execute the design.md test matrix and both screening-failure/withdrawal recovery variants. Run ten resets and 20 wave timings; verify local artifacts/notices and credential handling. Write concise setup/demo/test-result instructions and capture redacted evidence with commands, outputs and limitations.
 - **Deliverables:** regression results, performance measurements and manual demo script; reproducible environment instructions; release checklist and screenshots/transcript references if actually captured.
 - **Verification / definition of done:** all correctness/security gates pass, including SQL row/audit inspection and real API race tests. Ten resets keep donor ordering and outcomes; all 497 nonparticipants remain unalerted. Document p95 over 20 wave operations (target <=2 seconds, including conditions) and walkthrough/reset time (target <5 minutes); report failures honestly rather than adjusting results. No false implication that 500 accounts were provisioned or acceptance supplied blood. Fresh setup succeeds using only documented steps.

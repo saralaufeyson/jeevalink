@@ -2,7 +2,6 @@ import { lazy, Suspense } from 'react'
 import AppShell from './components/AppShell'
 import type { Screen } from './components/AppShell'
 import ConfigurationNotice from './components/ConfigurationNotice'
-import DemoClockPanel from './components/DemoClockPanel'
 import { configuration } from './lib/supabase'
 import useAuth from './hooks/useAuth'
 import type { Role } from './hooks/useAuth'
@@ -21,7 +20,6 @@ function Workspace({ screen, role }: { screen: Screen; role: Role }) {
     {error ? <section className="card empty-state"><h1>Workspace unavailable</h1><p role="alert">{error}</p><button className="button secondary" onClick={refresh}>Try again</button><a className="text-link" href={'?view=' + role}>Back to workspace</a></section> : !data ? <section className="card empty-state"><p role="status">Loading authorized workspace…</p></section> : <Suspense fallback={<p role="status">Loading workspace…</p>}><div key={data.settings.generation}>
       {role === 'donor' && data.inbox ? <><p className="workspace-state">{data.settings.mode === 'manual' ? 'Manual' : 'Live'} demo · {time(data.settings.business_now)}</p><Donor inbox={data.inbox} settings={data.settings} actions={actions} /></> : <>
         {screen === 'request' ? <RequestDetail data={data} actions={actions} /> : <Coordinator data={data} actions={actions} />}
-        <DemoClockPanel settings={data.settings} actions={actions} />
       </>}
     </div></Suspense>}
   </>

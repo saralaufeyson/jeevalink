@@ -2,9 +2,9 @@
 
 Emergency blood donor coordination — hackathon prototype using synthetic donors and simulated dispatch. Not for clinical or emergency use.
 
-## Current status — Stage 4, M5
+## Current status — Build, M6
 
-M4 is approved. M5 adds private database scheduling and real concurrent-request checks, reusing the transactional lifecycle engine. The frontend remains the approved M3 read-only interface; final controls are M6. The constrained schema, 500 fictional donors and medical safety boundaries are preserved. Approved planning documents remain in docs/.
+M5 is approved. M6 connects coordinator request creation, Leaflet facility/radius maps, donor participation, separate simulated staff screening/collection, clock and confirmed reset to the existing authorized database APIs. All 500 donors remain fictional; acceptance never implies medical eligibility or collection. Actual verification outcomes are recorded in the session log.
 
 ## Run locally
 
@@ -26,7 +26,7 @@ npm run preview
 npm run licenses:generate
 ```
 
-`build` includes typechecking and generates ignored `dist/`; `preview` serves that build at **http://127.0.0.1:4173/**. `licenses:generate` reads installed package manifests/license texts and regenerates [third-party notices](THIRD_PARTY_NOTICES.md), without another dependency. Runtime and dev dependencies are pinned in package.json/package-lock.json. Supabase JS supports authentication and authorized reads. Leaflet integration remains M6 work; the current map-like visual is a labelled SVG placeholder and sends no tile requests.
+`build` includes typechecking and generates ignored `dist/`; `preview` serves that build at **http://127.0.0.1:4173/**. `licenses:generate` reads installed package manifests/license texts and regenerates [third-party notices](THIRD_PARTY_NOTICES.md), without another dependency. Runtime and dev dependencies are pinned in package.json/package-lock.json. Supabase JS supports authentication and authorized reads. Leaflet displays public fictional facility anchors and search rings using attributed OpenStreetMap tiles. Donor coordinates are never exposed. Coordinator screens are loaded separately from the donor interface.
 
 Local verification and screenshot references are recorded in [the session log](docs/evidence/session-log.md). M3 verification uses disposable local Supabase; no hosted setup has been performed.
 ## Original starter guidance (historical)
@@ -52,3 +52,7 @@ See [local lifecycle setup and verification](docs/local-lifecycle.md). Run `npm.
 ## M5 unattended scheduling
 
 See [local scheduler setup and verification](docs/local-scheduler.md). Run `npm.cmd run test:scheduler -- --confirm-disposable` for M2–M4 regressions, concurrent real-token races and observed minute-based Cron progression. Job setup is a separate operator-only SQL script; applying the migration alone does not enable a job. No hosted setup or M6 UI is included. Actual verification results are recorded in the session log.
+
+## M6 end-to-end interface
+
+See [the local interface walkthrough](docs/local-interface.md) for the two-session deterministic demo and focused browser verification. Start with `npm run dev` after local Auth/database setup. The M6 runner uses the installed Playwright skill and its external temporary browser script; no new project dependency is required. No hosted setup, deployment or M7 acceptance work is included.

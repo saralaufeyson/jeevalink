@@ -960,3 +960,153 @@ model gpt 6 astra , high , **Rationale:** M4 involves complex state transitions,
 - Actual Git state: six modified tracked files — README.md, docs/evidence/session-log.md, docs/local-lifecycle.md, package.json, scripts/test-db.mjs, supabase/README.md; four new files — docs/local-scheduler.md, supabase/migrations/20261213000100_scheduler.sql, supabase/scheduler.sql, tests/scheduler.test.mjs. HEAD remains `ab2eab2a42ce824790b80272d03fe1949dad347c`; no new commit, push or deployment.
 - Actual output: **M5 complete. No mandatory local verification blocker or human action remains.** No hosted service was configured, no dependencies added, and M6 was not started. Hosted Cron operation still needs separately authorized configuration and verification before release. Minute granularity and timestamp alignment yielded approximately 113 then 120 seconds between these live waves; these results are not a latency guarantee. Lock contention/downtime can delay a tick; the three-second timeout and next-run retry remain intentional. Local race checks are not a production load-capacity claim.
 - Suggested commit: `feat: add database-driven wave scheduling and concurrency checks`. Stop after M5.
+
+## Build — M6 session, 2026-12-13
+
+### Approval, settings and prompt
+
+- Human approved M5 based on its recorded verification results; no corrections required. Authorized M6 only. A subsequent human message said “continue”; it resumes this same M6 task.
+- Operator-confirmed model **gpt6 astra**, reasoning **medium**. Rationale: “The architecture, database functions, API contracts and core business logic are already implemented and tested. This milestone primarily involves frontend integration, interaction design and browser verification.”
+- Future evidence uses **Understand, Plan, Build, Test, Review, Document, Ship and Automate**. Historical Design belongs under Plan; prior records are preserved. Updated AGENTS.md and the evidence README accordingly.
+- Prompt (verbatim, with trailing HTML-space formatting normalized):
+
+> Read AGENTS.md, the approved M6 design and implementation-plan sections, and the latest session evidence.
+>
+> M5 has been reviewed and approved based on recorded verification results. No corrective changes are required.
+>
+> Continue the official Build lifecycle stage.
+>
+> Execute M6 — End-to-end coordinator and donor interface.
+>
+> Connect the existing React frontend to the implemented authentication, read APIs, mutation RPCs, matching engine and scheduler.
+>
+> ### Coordinator interface
+>
+> - Functional request creation and request detail views.
+> - Interactive Leaflet map with OpenStreetMap attribution.
+> - Fictional facility markers and dynamic 3/5/10 km search-radius circles.
+> - Actual request status, volunteer counts and collected-unit counts.
+> - Screening, collection, cancellation and other approved coordinator actions.
+> - Minimal activity timeline and scheduler health indicator.
+> - Manual demo clock and explicitly confirmed reset operation.
+>
+> ### Donor interface
+>
+> - Mobile-friendly request inbox.
+> - Availability controls.
+> - Accept, decline and withdrawal actions.
+> - Clear request and participation status.
+> - Appropriate empty, loading and error states.
+>
+> ### Incorporate previously deferred reviewer feedback
+>
+> - Reduce the introductory heading size.
+> - Bring the interactive map higher in the dashboard.
+> - Hide the configuration banner after successful connectivity.
+> - Replace marketing copy with actionable request information.
+> - Retain JeevaLink branding, approved palette and professional visual hierarchy.
+> - Avoid unnecessary statistics, decorative sections and dashboard clutter.
+>
+> ### Integration requirements
+>
+> - Use existing typed API wrappers and database-authorized roles.
+> - Preserve five-second polling, focus refresh and cleanup.
+> - Handle failed mutations, duplicate submissions and stale generations safely.
+> - Never expose private donor coordinates.
+> - Never fabricate request counts, statuses or successful responses.
+> - Retain the persistent simulation safety notice.
+> - Do not duplicate business logic in the frontend.
+>
+> ### Verification
+>
+> Use real local Supabase sessions and browser automation to demonstrate the complete deterministic workflow:
+>
+> 1. Coordinator creates an O-negative request for two units.
+> 2. Initial 3 km search finds no donors.
+> 3. Expansion to 5 km alerts A and B.
+> 4. Both donors accept and expansion pauses.
+> 5. Simulated screening failure triggers recruitment recovery.
+> 6. Expansion to 10 km alerts C.
+> 7. Staff record simulated screening and collection.
+> 8. Request is fulfilled.
+> 9. Reset reproduces the scenario.
+>
+> Verify desktop and mobile layouts, keyboard navigation, accessible status indicators, touch targets, failed writes, map tile failure, authorization boundaries and logout cleanup.
+>
+> Capture actual screenshots of the coordinator dashboard, active search, paused request, donor inbox and fulfilled request.
+>
+> Reuse existing tooling and approved dependencies. Add only the focused browser-test dependency planned for M6 if required.
+>
+> Follow the Usage Efficiency instructions in AGENTS.md.
+>
+> Record M5 approval, model settings, reasoning rationale, implementation decisions, reviewer feedback resolution, actual verification results and screenshot references in docs/evidence/session-log.md.
+>
+> For future evidence organization, use the official hackathon lifecycle names: Understand, Plan, Build, Test, Review, Document, Ship and Automate. Existing Design work belongs under Plan. Preserve historical session records.
+>
+> Do not configure hosted Supabase, deploy, or start M7.
+>
+> Stop after M6 and report the actual results, remaining limitations and suggested commit message.
+>
+> ---
+>
+> gpt6 astra,medium
+>
+> **Rationale:** The architecture, database functions, API contracts and core business logic are already implemented and tested. This milestone primarily involves frontend integration, interaction design and browser verification.
+
+### Implementation and initial verification
+
+- Initial Git HEAD remains `ab2eab2a42ce824790b80272d03fe1949dad347c` (M4 commit). M5 changes were still uncommitted at session start: six modified files and four new files as listed in M5 completion. Preserved those approved changes; no invented M5 commit or new commit.
+- Read relevant instructions, M6 design/plan, requirements and recent evidence. Applied the installed [Playwright skill](C:/Users/LAYASREE/.agents/skills/playwright/SKILL.md); server detection found no running dev server. Reused its installed browser/runner rather than adding a dependency. Browser script is kept outside the repository at `%TEMP%\playwright-test-jeevalink-m6.js`, per skill instructions. No subagents.
+- Connected typed request/donor/staff mutations, sanitized reads and public fictional facilities. Added immediate refresh after writes while preserving visible-tab five-second polling, focus refresh, aborts and logout cleanup. A synchronous mutation guard suppresses double submissions. Unconfirmed request creation retains the exact payload/key; collection retries retain units, and clock retries retain expected time. No frontend matching engine or fabricated outcomes.
+- Added map-first dashboard/form and request detail, Leaflet facility markers/rings/OSM attribution, compact volunteer/collection counts, response controls, latest activity, scheduler health/manual clock and native modal reset with explicit shared-data-loss acknowledgement. Donor cards show participation/request/screening state, deadlines and actual accept/decline/withdraw/availability controls.
+- Applied reviewer feedback: compact headings, map near the top, removed decorative marketing sections, suppressed the supplied-configuration banner, retained branding/palette/simulation notice. Shared statuses use text as well as color; responsive controls target 44 px.
+- Used official [Leaflet documentation](https://leafletjs.com/reference) and [OSM tile policy](https://operations.osmfoundation.org/policies/tiles/): HTTPS standard tiles, visible attribution, browser Referer/default caching, no prefetch. Map failure retains vector facility/ring overlays and textual request data.
+- Initial `npm.cmd run build` passed typecheck/build but reported a >500 kB bundle. Lazy-loaded coordinator/detail screens using React's existing Suspense support; subsequent integrated build passed without that warning: entry **463.34 kB / gzip 133.07 kB**, shared map chunk **152.26 kB / gzip 44.76 kB**. No runtime dependency added.
+- Extended the existing guarded disposable runner with `npm.cmd run test:ui -- --confirm-disposable`. It applies existing migrations, runs M2 SQL/M3 actual-token security checks, builds, provisions the manual scenario, installs the existing local Cron job, starts loopback Vite with public environment values, invokes the installed browser runner, and cleans up its own credentials/server/stack. Hosted targets remain unsupported.
+- First M6 run `jeevalink_m6_test_263383abe693` passed SQL constraints/security, real authentication regression, frontend credential scan and build/typecheck, then failed at the five-second browser wait for the coordinator heading after login. The stack was removed. No complete browser walkthrough or screenshot success claimed. Increased the harness's first-load assertion timeout and added failure diagnostics to distinguish a slow load from an implementation defect; verification continues.
+
+- Second disposable run (`jeevalink_m6_test_6d5d7eb64693`) again passed SQL/Auth/build checks, then stopped at the keyboard test: it sent Tab before the React form was ready. Diagnostics showed a visible sign-in screen and no uncaught browser errors; no login-transition diagnosis was inferred from that run. Updated the harness to wait for the rendered form, focus/activate the skip link by keyboard and Tab from main into Email. A masked diagnostic screenshot was captured, not counted as a requested completed-workflow screenshot. The stack was removed.
+- Confirmed-validation correction: invalid collection units now unlock the field for correction; unknown-result retries keep their exact original units. Request validation failures likewise permit correction without changing unknown-result retry behavior.
+- Calculated WCAG text contrast from actual CSS pairs: primary button **6.47:1**, body **17.06:1**, muted text **6.39:1**, success label **6.81:1**, search label **6.88:1**, safety notice **8.00:1**. This is a focused color check, not a full accessibility certification.
+- Third isolated replay started on `jeevalink_m6_test_b7f93f79f1f2` (`%TEMP%\jeevalink-m2-HN2WI7`). No completion claim until the real-session walkthrough finishes.
+
+### Continued verification and corrections
+
+- Third run (`jeevalink_m6_test_b7f93f79f1f2`) passed SQL/Auth/build but exposed the coordinator blank screen: Leaflet `Circle.getBounds()` was called before the temporary circle had a map, raising `layerPointToLatLng` on undefined. Replaced that calculation with `LatLng.toBounds()`; mounted radius circles are unchanged. The failed stack was removed.
+- Fourth run (`jeevalink_m6_test_e3e4194e18b2`) passed SQL/Auth/build after the map fix, but its OS temporary workspace disappeared before browser execution. The cause of that external file loss is unverified. CLI cleanup consequently failed with `StopWorkdirError`; explicitly stopped only this project's stack using `supabase stop --project-id jeevalink_m6_test_e3e4194e18b2 --no-backup`. Preserved the unrelated existing M5 stack. Restored the identical browser harness from the skill runner's retained execution copy.
+- M6 disposable workspaces now use already-ignored `test-results/disposable/` rather than OS temporary storage. Other test modes retain their existing behavior. No hosted target or additional dependency was introduced.
+- Fifth replay started on `jeevalink_m6_test_2b48ade54d8a`. Results below will reflect actual execution, not expected outcomes.
+- Fifth run completed the entire browser-driven fulfilment scenario, lost-create-confirmation retry, rejected screening write, corrected invalid collection, polling, mobile layouts, tile failure and reset/repeated 3/5 km fixture checks. It then failed in the harness's deliberately aborted availability write: Playwright `uncheck()` requires an immediate checked-state change, whereas this controlled checkbox correctly retained the confirmed database state. Changed only that failure-injection interaction to `click()`. No optimistic success was added to the application. Sixth replay: `jeevalink_m6_test_f5ce1436759a`.
+- Visual inspection of actual dashboard and mobile donor screenshots confirmed compact headings, high map placement, actionable form/inbox and persistent safety copy. Updated capture timing to await a loaded tile or explicit tile-failure notice so initial dashboard captures do not race tile loading.
+- Git observation during continuation: HEAD is now `68cb662632b01872b30deaff8fd4b18a61a691f4`, titled `feat: add database-driven wave scheduling and concurrency checks`; its actual diff also includes part of M6. This assistant did not issue a commit command. Preserve this observed history; earlier HEAD observations remain historical evidence.
+- Correction to the preceding harness diagnosis: line-number inspection after the sixth run shows the `uncheck()` failure was the ordinary availability toggle, before the later failure-injection toggle. The UI waits asynchronously for database confirmation. Changed all availability test interactions to `click()` followed by the existing awaited checked-state assertions; verified the script lines before starting seventh replay `jeevalink_m6_test_b78630657276`. Sixth run repeated the successful fulfilment/polling/layout/tile checks, then exited 1 at that harness assertion; its stack was removed. No application change was needed for this correction.
+
+### Final M6 results — Build (2026-12-13)
+
+**Result:** M6 local implementation and required focused verification complete; awaiting human review. M7, hosted configuration and deployment were not started.
+
+- **Command:** `npm.cmd run test:ui -- --confirm-disposable`, with the documented Playwright runner/script environment paths. Final project `jeevalink_m6_test_b78630657276`, exit **0**. Included fresh migrations, M2 schema/seed constraints, M3 SQL permissions and independent real-session API security checks, production build/typecheck and the visible Chromium walkthrough in two browser contexts.
+- **Actual browser output:** `PASS: M6 real-session browser walkthrough and focused UI checks.` Initial 3 km had zero responses; 5 km alerted A/B only; both accepted and paused expansion; advancing while paused stayed at 5 km; A's simulated screening failure resumed recruitment; 10 km reached C without duplicate response cards; B/C were separately screened and each recorded one simulated unit; the request became fulfilled at 2/2 collected units. Reset retained account mappings and reproduced initial zero/then two responses at 3/5 km.
+- **Failure and security checks passed:** lost create confirmation retried the identical payload/key without a duplicate request; blocked screening produced an error with no optimistic result; invalid collection units could be corrected; failed reads removed stale controls; availability, decline and withdrawal persisted; old-generation API writes were rejected after reset; donor coordinator-route access and unprovisioned accounts were denied. Independent-token API tests covered owner/inbox isolation, anonymous/guessed-ID/private-helper denial and role escalation. Successful browser API payloads contained no private donor coordinates, restriction flags or raw donor IDs. No uncaught browser errors in the final run.
+- **Interaction checks passed:** 1440 px coordinator and 390 px donor/coordinator layouts, no horizontal overflow, measured 44 px form/button/checkbox-label targets, keyboard skip-link/main/email navigation, labelled text statuses, supplied-configuration banner removal, five-second visible polling/focus refresh, explicit reset acknowledgement, preserved request details during tile failure. Logout removed donor cards and produced zero protected REST requests during a 6.5-second observation. Color-contrast calculations are recorded above; no full accessibility certification claimed.
+- **Build:** strict app/node TypeScript checks and Vite production build passed, 83 modules, no oversized-chunk warning. Entry 463.27 kB (gzip 133.05 kB); separate Leaflet/shared chunk 152.25 kB (gzip 44.77 kB). Credential scan passed. No new dependencies or lockfile changes. Existing database migrations, seed and generated public contracts remained unchanged in this continuation. M4/M5 business logic was reused; the earlier full lifecycle/race/Cron suites were not redundantly rerun.
+- **Artifacts:** `src/App.tsx`, `src/lib/api.ts`, `src/hooks/useSnapshot.ts`, new `useActions.ts`; components `RadiusMap`, `RequestForm`, `RequestSummary`, `ResponseTable`, `StatusBadge`, `DemoClockPanel`; coordinator/detail/donor/access screens, shell, CSS and page metadata. Removed obsolete `MapPlaceholder.tsx`. Updated the disposable runner/package command, README, AGENTS/evidence lifecycle naming, this log; created `docs/local-interface.md` and [screenshot index](screenshots/m6/README.md). Some of these files were incorporated into externally observed commit `68cb662` during the session; the remaining changes are uncommitted.
+- **Actual screenshots:** [dashboard](screenshots/m6/coordinator-dashboard.png), [initial 3 km](screenshots/m6/initial-search.png), [active 5 km](screenshots/m6/active-search.png), [paused](screenshots/m6/paused-request.png), [mobile donor inbox](screenshots/m6/donor-inbox.png), [fulfilled](screenshots/m6/fulfilled-request.png), [mobile coordinator](screenshots/m6/coordinator-mobile.png), [tile failure](screenshots/m6/map-tile-failure.png). Visually inspected dashboard, donor inbox and fulfilled captures. The diagnostic image is retained and explicitly labelled as failed-run evidence.
+- **Cleanup:** final runner stopped its Vite server, removed ephemeral browser credential inputs and stopped its exact disposable stack. Final Docker listing had no M6 containers; only the pre-existing M5 stack remained. No `*input*.json` files remained under M6 disposable storage. Ignored source/config workspaces remain for inspection. Browser harness SHA-256: `1977C64D383B7A96E28A2243381418573020FDE5FD8F0CDBD79FEBC04C05D11F`.
+- **Git:** final observed HEAD `68cb662632b01872b30deaff8fd4b18a61a691f4`; no commit/push issued by this assistant. Final status: modified README, session log, index.html, test-db runner, RadiusMap, RequestForm, ResponseTable, useActions and Donor; deleted MapPlaceholder; untracked M6 screenshot directory and local-interface runbook. `git diff --check` passed after removing two trailing blank lines.
+- **Remaining limits:** browser verification currently depends on the installed machine-local Playwright skill and temporary harness, as documented; it is not a portable clean-checkout test yet. OSM tiles require network access. Verification is local Chromium, not a cross-browser or formal accessibility audit. Hosted credentials/deployment and M7 broader acceptance/performance evidence remain outside M6. No unresolved mandatory local M6 correctness/security check remains.
+- **Suggested commit:** `feat: complete map-first coordination and mobile donor workflows`.
+
+## Build — M6 reviewer presentation corrections (2026-12-13)
+
+- **Human review:** M6 functionality conditionally approved. Requested six minor corrections: independent response/timeline heights with accessible scrolling; collected/failed/pending volunteer badges retaining acceptance history; distinct selected facility; truthful sanitized activity labels; nearby demo clock; safety copy that does not imply acceptance at zero volunteers. Preserve branding/responsiveness/safety/privacy/backend behavior, add no dependencies/features, run targeted browser/build checks, capture coordinator screenshots, and stop before M7/hosted work.
+- **Operator-confirmed settings:** `gpt6 astra`, **low** reasoning. Rationale supplied: “These are targeted presentation and CSS improvements. The underlying architecture and business logic should remain unchanged.” No inferred model settings.
+- **Changes:** grid items align at their own natural heights; activity region has a 360 px maximum, vertical scrolling, keyboard focus/visible outline and accessible name/instructions. Badges derive only from existing `collected_units`, `screening` and `response`: collection success takes precedence, then failed screening, then accepted screening pending/passed; original response remains separately visible. Applied the same presentation to donor cards. Selected facility uses a red outlined star versus muted plus markers, with title/popup/legend text. Clock follows map/summary before response/history or request lists. Safety copy is neutral about whether anyone has accepted.
+- **Activity limits:** inspected the existing sanitized read function; it supplies only event type, business time and actor kind. Improved actor labels and described `donor_response` as response/offer status updated, and `donor_withdrawn` as commitment ended (also used by automatic closure). No donor identity, wave radius, collection quantity or resulting status was invented or joined by ambiguous timestamps; no database/API changes.
+- **Files changed this correction:** `src/App.tsx`, `src/components/RadiusMap.tsx`, `ResponseTable.tsx`, `StatusBadge.tsx`, `src/screens/Coordinator.tsx`, `RequestDetail.tsx`, `Donor.tsx`, `src/styles.css`; M7 reproducibility task in `docs/implementation-plan.md`; this log and `docs/evidence/screenshots/m6-revisions/` (four PNGs and index). Prior uncommitted work preserved.
+- **Verification:** `npm.cmd run build` passed strict app/node typecheck and Vite build (83 modules; entry 461.21 kB/gzip 132.54 kB). `git diff --check` passed. Initial Python edit failed before writing because Windows default encoding could not decode the source; reran with explicit UTF-8 successfully. An initial unchanged-tree build also ran; the reported build above is after the corrections.
+- **Focused browser command:** `node C:\Users\LAYASREE\.agents\skills\playwright\run.js %TEMP%\playwright-test-jeevalink-m6-revisions.js`, exit **0**. Reused installed Playwright; detected no dev server, then the temporary harness started/stopped loopback Vite on 5186. Intercepted only fixture API reads in an isolated browser context; no database suites rerun, no database writes or hosted configuration. This is presentation verification, not a replacement claim for prior real-session M6 verification.
+- **Actual browser result:** PASS for zero-acceptance safety copy, exactly one selected/two other facility markers, clock above response panels, two pending badges, failed-versus-two-collected badges, retained acceptance text, response-panel bottom spacing under 30 px, constrained timeline with keyboard End scrolling, 1440 px desktop/390 px mobile layouts without horizontal overflow, and matching donor status presentation. No uncaught browser errors. Visually inspected fulfilled desktop/mobile captures. [Updated screenshots and fixture disclosure](screenshots/m6-revisions/README.md).
+- **Mandatory M7 task:** eliminate machine-local Playwright skill/temp-script dependence; provide repository-owned clean-checkout browser tooling and reproducible real-session/presentation checks without operator paths. Added explicitly to the M7 plan; **M7 has not started**. Current harness remains machine-local; no dependency installed now.
+- **Git:** observed HEAD `68cb662632b01872b30deaff8fd4b18a61a691f4`, unchanged. Existing modified/untracked M6 work remains plus the correction files listed above. No commit or push issued. Suggested commit: `fix: refine volunteer statuses and coordinator presentation`.
+- **Outcome:** requested M6 corrections complete, ready for final human Build-stage closure. Backend functions, migrations, privacy controls, polling and mutation behavior retained. No hosted configuration, deployment or M7 execution.
