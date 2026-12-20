@@ -67,6 +67,8 @@ For an interactive local demo, follow [account provisioning](docs/local-auth.md)
 
 Open http://127.0.0.1:5173/ in independent coordinator and donor browser sessions. Without public configuration, the app displays a setup state; it does not fabricate backend data. [Interface instructions](docs/local-interface.md) cover the full walkthrough. Never put a secret/service-role key in Vite variables, screenshots, logs or Git.
 
+The lightweight [GitHub Actions CI workflow](.github/workflows/ci.yml) runs on pushes, pull requests and manual dispatch. It installs locked dependencies, runs strict typecheck and the production build, verifies deterministic fixtures, and checks local documentation links. It uses no Supabase credentials or database. Run the same checks locally with `npm ci`, `npm run build`, `npm run seed:check` and `node scripts/check-doc-links.mjs`. The Docker-backed full acceptance suite above remains an intentional manual command.
+
 For a production artifact:
 
     npm run build
@@ -82,4 +84,4 @@ This is synthetic-only, not clinically validated, and provides no blood-bank inv
 
 ## Evidence and license
 
-The [Codex usage summary](docs/evidence/codex-summary.md), [chronological session log](docs/evidence/session-log.md), [test report](docs/test-report.md) and [review report](docs/review-report.md) distinguish observed results from assumptions. [Third-party notices](THIRD_PARTY_NOTICES.md) accompany the production artifact. The repository's Git history records each approved implementation milestone. The [hosted synthetic demo](https://jeevalink-eight.vercel.app) uses a dedicated Supabase Free project (plan confirmed by the operator) and Vercel Hobby. The [deployment checklist](docs/deployment-checklist.md) records exact Ship verification and remaining limits. Automate has not started.
+The [Codex usage summary](docs/evidence/codex-summary.md), [chronological session log](docs/evidence/session-log.md), [test report](docs/test-report.md) and [review report](docs/review-report.md) distinguish observed results from assumptions. [Third-party notices](THIRD_PARTY_NOTICES.md) accompany the production artifact. The repository's Git history records each approved implementation milestone. The [hosted synthetic demo](https://jeevalink-eight.vercel.app) uses a dedicated Supabase Free project (plan confirmed by the operator) and Vercel Hobby. The [deployment checklist](docs/deployment-checklist.md) records exact Ship verification and remaining limits. The [final submission checklist](docs/submission-checklist.md) identifies operator-only credential sharing and submission steps.

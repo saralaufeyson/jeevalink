@@ -5,6 +5,7 @@ const files = [
   'README.md',
   'docs/demo-script.md',
   'docs/deployment-checklist.md',
+  'docs/submission-checklist.md',
   'docs/evidence/codex-summary.md',
   'docs/review-report.md',
   'docs/local-auth.md',
