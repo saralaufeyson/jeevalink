@@ -1,5 +1,7 @@
 # JeevaLink
 
+**Live synthetic demo:** https://jeevalink-eight.vercel.app · [Source](https://github.com/saralaufeyson/jeevalink). Coordinator and donor credentials are privately provisioned; public signup is disabled.
+
 JeevaLink is a hackathon prototype for coordinating emergency blood donor volunteers. A coordinator creates a request at a fictional facility; the system expands its search in timed 3 → 5 → 10 km waves, while donors can respond from a mobile-friendly inbox. All donors, facilities, alerts, screening and collections are **synthetic simulations**. This is not a clinical service and must not be used for real emergencies.
 
 ## The problem and the prototype
@@ -43,11 +45,11 @@ Live mode follows the same database lifecycle but Cron ticks once per minute; de
 
 ## Screenshots
 
-The [fulfilled coordinator request](docs/evidence/m7/fulfilled-request.png) and [donor inbox](docs/evidence/m7/donor-inbox.png) are from M7 real local sessions. [Active search](docs/evidence/screenshots/m6/active-search.png) and [paused request](docs/evidence/screenshots/m6/paused-request.png) are earlier M6 browser evidence; [revised coordinator views](docs/evidence/screenshots/m6-revisions/README.md) document later presentation corrections. Historical captures are labeled by stage and are not a hosted demonstration.
+The [hosted captures](docs/evidence/ship/README.md) show [active search](docs/evidence/ship/active-search.png), a [paused request](docs/evidence/ship/paused-request.png), the [mobile donor inbox](docs/evidence/ship/donor-inbox.png) and a [fulfilled request](docs/evidence/ship/fulfilled-request.png) from real private sessions. Earlier [local M7](docs/evidence/m7/README.md) and [M6](docs/evidence/screenshots/m6/README.md) evidence remains distinct.
 
-![Real local coordinator fulfilled request](docs/evidence/m7/fulfilled-request.png)
+![Hosted coordinator fulfilled request](docs/evidence/ship/fulfilled-request.png)
 
-![Real local donor inbox](docs/evidence/m7/donor-inbox.png)
+![Hosted mobile donor inbox](docs/evidence/ship/donor-inbox.png)
 
 ## Run and test locally
 
@@ -76,8 +78,8 @@ The build includes strict TypeScript checks and copies [third-party notices](THI
 
 Private donor coordinates and restriction flags are excluded from coordinator snapshots, donor inboxes and map data. Database RLS, grants and RPC ownership checks restrict access; an audit table is not directly readable by browser roles. Acceptance, screening and collection remain separate guarded states. A persistent simulation notice remains visible.
 
-This is synthetic-only, not clinically validated, and provides no blood-bank inventory, compatibility decision, real notifications, route/ETA or emergency response service. M7 used local Chromium and local Supabase; hosted configuration, live-domain behavior and formal accessibility certification remain unverified. OpenStreetMap tiles need network access and attribution; vector rings and textual status remain usable when tiles fail. A provisioned coordinator can reset the **whole shared demo**, so coordinator credentials must remain privately controlled in a dedicated synthetic project. See the [review report](docs/review-report.md) and [hosted deployment checklist](docs/deployment-checklist.md) for remaining release gates.
+This is synthetic-only, not clinically validated, and provides no blood-bank inventory, compatibility decision, real notifications, route/ETA or emergency response service. M7 used local Chromium and local Supabase; Ship additionally verified the dedicated hosted synthetic workflow, browser-closed Cron waves, four private Auth sessions and reset in Chromium. Formal accessibility, clinical suitability and cross-browser certification remain unverified. Direct hosted negative API tests for signup/anonymous sign-in and guessed-ID mutation attempts were not run; hosted configuration and grants were inspected instead. OpenStreetMap tiles need network access and attribution; vector rings and textual status remain usable when tiles fail. A provisioned coordinator can reset the **whole shared demo**, so coordinator credentials must remain privately controlled in a dedicated synthetic project. See the [review report](docs/review-report.md) and [hosted deployment checklist](docs/deployment-checklist.md) for remaining release gates.
 
 ## Evidence and license
 
-The [Codex usage summary](docs/evidence/codex-summary.md), [chronological session log](docs/evidence/session-log.md), [test report](docs/test-report.md) and [review report](docs/review-report.md) distinguish observed results from assumptions. [Third-party notices](THIRD_PARTY_NOTICES.md) accompany the production artifact. The repository's Git history records each approved implementation milestone; no Ship or Automate stage is claimed.
+The [Codex usage summary](docs/evidence/codex-summary.md), [chronological session log](docs/evidence/session-log.md), [test report](docs/test-report.md) and [review report](docs/review-report.md) distinguish observed results from assumptions. [Third-party notices](THIRD_PARTY_NOTICES.md) accompany the production artifact. The repository's Git history records each approved implementation milestone. The [hosted synthetic demo](https://jeevalink-eight.vercel.app) uses a dedicated Supabase Free project (plan confirmed by the operator) and Vercel Hobby. The [deployment checklist](docs/deployment-checklist.md) records exact Ship verification and remaining limits. Automate has not started.

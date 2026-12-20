@@ -1,6 +1,6 @@
 # Codex usage evidence — JeevaLink
 
-This is a compact index of the [chronological session log](session-log.md), [test evidence](../test-report.md), [review findings](../review-report.md) and actual Git history. Model labels, reasoning efforts and rationales below were supplied by the operator; they are not independent runtime telemetry. The log retains original prompts/outputs, corrections, commands, files and limitations. Historical “Design” work belongs to the official **Plan** lifecycle. Document is active; Ship and Automate have not begun.
+This is a compact index of the [chronological session log](session-log.md), [test evidence](../test-report.md), [review findings](../review-report.md) and actual Git history. Model labels, reasoning efforts and rationales below were supplied by the operator; they are not independent runtime telemetry. The log retains original prompts/outputs, corrections, commands, files and limitations. Historical “Design” work belongs to the official **Plan** lifecycle. Document was approved and closed. Ship deployment and hosted verification were performed; Automate has not begun.
 
 | Lifecycle / work | Operator-confirmed model and effort | Actual capabilities and output | Human decision |
 | --- | --- | --- | --- |
@@ -15,10 +15,11 @@ This is a compact index of the [chronological session log](session-log.md), [tes
 | Build / M6 and presentation corrections | GPT-6 Astra, Medium; corrections Low | React/Leaflet UI, real-session browser checks/screenshots, targeted presentation fixes | Functionality conditional, corrections accepted; Build closed |
 | Test / M7 | GPT-6 Astra, High | Repository-owned Playwright, disposable Supabase, ten resets, Cron/concurrency and real-session acceptance report | Approved; Test closed |
 | Review / assessment and R1–R4 fixes | GPT-6 Astra, High | Source review with independent agents, targeted browser reproduction, SQL/UI corrections, focused local Auth/browser regression | Findings approved, then corrections approved; Review closed |
-| Document / submission preparation | GPT-6 Sol, Medium | This README/evidence consolidation, notice packaging, link/build checks; see the current session-log entry for observed results | Current operator authorization; final document review pending |
-| Ship and Automate | Not started | No hosted configuration or deployment claimed | Future authorization required |
+| Document / submission preparation | GPT-6 Sol, Medium | README/evidence consolidation, notice packaging, link/build checks | Approved and closed |
+| Ship / hosted synthetic demo | GPT-6 Sol, Light | Dedicated Supabase Free backend, Vercel Hobby deployment, real hosted sessions, manual/Cron workflow, notice and reset checks | Ship authorized; operator confirmed Free plan; submission decision remains human |
+| Automate | Not started | No automation stage work claimed | Future authorization required |
 
-Selection rationales are recorded with their individual prompts in the [session log](session-log.md), including the operator's Review rationale. Stage 1 and Stage 2 records retain any original pending wording as history; later operator confirmations and approvals supersede it. For Document, the operator confirmed GPT-6 Sol with Medium reasoning and explained: “We don't need high reasoning for documentation.”
+Selection rationales are recorded with their individual prompts in the [session log](session-log.md), including the operator's Review rationale. Stage 1 and Stage 2 records retain any original pending wording as history; later operator confirmations and approvals supersede it. For Document, the operator confirmed GPT-6 Sol with Medium reasoning and explained: “We don't need high reasoning for documentation.” For Ship, the operator confirmed GPT-6 Sol with Light reasoning because this was a shipping and correction session.
 
 The repository records these observed milestone commits (short hashes shown; inspect Git for full hashes and dates):
 
@@ -36,6 +37,7 @@ The repository records these observed milestone commits (short hashes shown; ins
 | 0eb8f3f | test: verify JeevaLink workflows and reproducible demonstration |
 | faa209b | docs: record JeevaLink release-readiness review |
 | e03a4a4 | fix: protect audit details and preserve reliable UI interactions |
+| 36382d4 | docs: prepare JeevaLink submission and package notices |
 
-No Document commit is claimed here. The [M7 recorded output](m7/results.txt) includes actual local acceptance. [Real-session M7 screenshots](m7/README.md) and [earlier M6 screenshots](screenshots/m6/README.md) have distinct provenance. Local verification does not establish hosted, clinical or formal accessibility readiness.
+Document commit: `36382d4` (`docs: prepare JeevaLink submission and package notices`). The [M7 recorded output](m7/results.txt) includes actual local acceptance. [Real-session M7 screenshots](m7/README.md) and [earlier M6 screenshots](screenshots/m6/README.md) have distinct provenance. [Hosted Ship screenshots](ship/README.md) and the [deployment checklist](../deployment-checklist.md) record the separate live-domain checks. Neither local nor hosted checks establish clinical or formal accessibility readiness.
 

@@ -14,3 +14,4 @@ playwright/.auth/
 .auth/
 *.dump
 *.sql.gz
+.vercel
