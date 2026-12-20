@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { MutationError } from '../lib/mutations'
-export default function useActions(refresh: () => void) {
+export default function useActions(refresh: () => Promise<void>) {
   const lock = useRef(false)
   const mounted = useRef(true)
   const [busy, setBusy] = useState(false)
@@ -18,8 +18,10 @@ export default function useActions(refresh: () => void) {
         rejected?.(failure instanceof MutationError ? failure.code : 'operation_failed')
       }
     } finally {
+      // Reconcile authoritative data before enabling another write using snapshot values.
+      if (mounted.current) await refresh()
       lock.current = false
-      if (mounted.current) { setBusy(false); refresh() }
+      if (mounted.current) setBusy(false)
     }
   }
   return { busy, error, run }

@@ -67,13 +67,25 @@ export async function runAuthChecks({status,sql,root,workdir,run}) {
     const profiles=await call(name,'profiles?select=*');assert.equal(profiles.status,200);assert.deepEqual(profiles.data,[{user_id:users[name].id,role:'donor'}]);
     assert.deepEqual((await call(name,'requests?select=*')).data,[]);
     assert.deepEqual((await call(name,'waves?select=*')).data,[]);
-    assert.deepEqual((await call(name,'audit_events?select=*')).data,[]);
+    denied(await call(name,'audit_events?select=*'),'raw donor audit read');
     denied(await rpc(name,'get_coordinator_snapshot'),'donor snapshot');
   }
   assert.deepEqual((await call('coordinator','requests?select=id')).data,[{id:r1}]);
   assert.deepEqual((await call('coordinator',`requests?select=id&id=eq.${r2}`)).data,[]);
   assert.deepEqual((await call('coordinator','waves?select=id')).data,[{id:w1}]);
-  assert.equal((await call('coordinator','audit_events?select=id')).data.length,1);
+  denied(await call('coordinator','audit_events?select=id'),'raw coordinator audit read');
+  // R1: use the actual processor to create a restriction event, then probe direct reads.
+  await sql("begin; select private.acquire_demo_lock(); update private.donors set restricted=true where id='20000000-0000-4000-8000-000000000001'; select private.process_due('2026-01-01T00:00:00Z'); commit;");
+  await sql(`do $$ begin if not exists(select 1 from public.audit_events where request_id=${q(r1)} and details->>'reason'='restricted') then raise exception 'Restriction event missing'; end if; end $$;`);
+  for(const name of [null,'coordinator','other','a','unprovisioned']) {
+    for(const columns of ['*','details','actor_user_id']) denied(await call(name,`audit_events?select=${columns}&request_id=eq.${r1}`),'private audit details denied');
+  }
+  const restrictedSnapshot=await rpc('coordinator','get_coordinator_snapshot',{p_request_id:r1});
+  assert.equal(restrictedSnapshot.status,200);safe(restrictedSnapshot.data);
+  assert.ok(restrictedSnapshot.data[0].activity.length>1,'sanitized activity remains readable');
+  assert.ok(restrictedSnapshot.data[0].activity.every(e=>Object.keys(e).sort().join(',')==='actor_kind,business_at,event_type,id'));
+  assert.ok(!JSON.stringify(restrictedSnapshot.data).includes('restricted'));
+  console.log('PASS: R1 actual restriction event is private; sanitized owner activity remains available.');
   denied(await rpc('coordinator','get_coordinator_snapshot',{p_request_id:r2}),'other owner request');
   denied(await rpc('coordinator','get_coordinator_snapshot',{p_request_id:randomUUID()}),'unknown request');
   denied(await rpc('coordinator','get_my_inbox'),'coordinator inbox');

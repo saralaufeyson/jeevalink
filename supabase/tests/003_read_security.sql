@@ -19,6 +19,7 @@ begin
     if has_function_privilege(r,'public.get_demo_settings()','EXECUTE') <> (r='authenticated') then raise exception 'settings execution grant incorrect'; end if;
     if has_function_privilege(r,'public.get_coordinator_snapshot(uuid)','EXECUTE') <> (r='authenticated') then raise exception 'snapshot execution grant incorrect'; end if;
   end loop;
+  if has_table_privilege('authenticated','public.audit_events','SELECT') or has_column_privilege('authenticated','public.audit_events','details','SELECT') then raise exception 'raw audit details readable'; end if;
   if exists(select 1 from pg_proc p join pg_namespace n on n.oid=p.pronamespace where (n.nspname='private' and p.proname='has_role' or n.nspname='public' and p.proname in ('get_demo_settings','get_my_inbox','get_coordinator_snapshot')) and (not p.prosecdef or not ('search_path=""'=any(p.proconfig)))) then raise exception 'definer search_path not locked'; end if;
   raise notice 'PASS: M3 least-privilege grants, private helper denial, RLS and definer search paths';
 end $$;

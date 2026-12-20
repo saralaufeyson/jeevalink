@@ -1,21 +1,22 @@
-import { useRef, useState } from 'react'
-import type { FormEvent } from 'react'
+import { useState } from 'react'
+import type { FormEvent, RefObject } from 'react'
 import type { Facility } from '../lib/api'
 import type { Actions } from '../hooks/useActions'
 import { createRequest } from '../lib/mutations'
-export default function RequestForm({ facilities, generation, actions, onFacility }: { facilities: Facility[]; generation: string; actions: Actions; onFacility: (id: string) => void }) {
-  const [facility, setFacility] = useState(facilities[0]?.id ?? '')
-  const [group, setGroup] = useState('O-')
-  const [units, setUnits] = useState(2)
-  const [target, setTarget] = useState(2)
-  const [urgency, setUrgency] = useState('urgent')
-  const [attempted, setAttempted] = useState(false)
-  const pending = useRef<Parameters<typeof createRequest>[0] | null>(null)
+export type PendingCreation = Parameters<typeof createRequest>[0]
+export default function RequestForm({ facilities, generation, actions, onFacility, pending }: { facilities: Facility[]; generation: string; actions: Actions; onFacility: (id: string) => void; pending: RefObject<PendingCreation | null> }) {
+  const saved = pending.current?.p_generation === generation ? pending.current : null
+  const [facility, setFacility] = useState(saved?.p_facility_id ?? facilities[0]?.id ?? '')
+  const [group, setGroup] = useState(saved?.p_blood_group ?? 'O-')
+  const [units, setUnits] = useState(saved?.p_units ?? 2)
+  const [target, setTarget] = useState(saved?.p_response_target ?? 2)
+  const [urgency, setUrgency] = useState(saved?.p_urgency ?? 'urgent')
+  const [attempted, setAttempted] = useState(Boolean(saved))
   function submit(event: FormEvent) {
     event.preventDefault()
     pending.current ??= { p_facility_id: facility, p_blood_group: group, p_units: units, p_response_target: target, p_urgency: urgency, p_create_key: crypto.randomUUID(), p_generation: generation }
     setAttempted(true)
-    void actions.run(() => createRequest(pending.current!), id => window.location.assign('?view=request&id=' + id), code => { if (code === 'invalid_input') { pending.current = null; setAttempted(false) } })
+    void actions.run(() => createRequest(pending.current!), id => { pending.current = null; window.location.assign('?view=request&id=' + id) }, code => { if (code === 'invalid_input') { pending.current = null; setAttempted(false) } })
   }
   return <form className="request-form" onSubmit={submit}><h2>New simulated request</h2><p className="muted">Choose a fictional facility and recruitment target.</p>
     <fieldset disabled={attempted || actions.busy}><label>Facility<select value={facility} onChange={e => { setFacility(e.target.value); onFacility(e.target.value) }}>{facilities.map(f => <option key={f.id} value={f.id}>{f.label}</option>)}</select></label>

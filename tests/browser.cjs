@@ -99,24 +99,45 @@ fs.mkdirSync(screenshots, { recursive: true });
     await shot(staff,'coordinator-dashboard');
     console.log('PASS: real sign-in, invalid credentials, keyboard skip navigation, desktop controls and connected banner removal.');
 
-    // Real create commits; only its HTTP confirmation is lost. Retry must reuse its key.
+    // R4: a real unchanged polling response must preserve the marker DOM, focus and popup.
+    const marker=staff.locator('.anchor-selected');
+    await marker.click();await marker.focus();
+    const markerNode=await marker.elementHandle();
+    await staff.waitForResponse(r=>r.url().includes('/rest/v1/facilities?')&&r.ok());
+    await staff.waitForTimeout(500); // Allow the response to commit and Leaflet effects to run.
+    assert.ok(await markerNode.evaluate(n=>n.isConnected),'unchanged poll preserves marker DOM');
+    await expect(marker).toBeFocused();await expect(staff.locator('.leaflet-popup')).toBeVisible();
+    await staff.locator('.leaflet-popup-close-button').click();
+    console.log('PASS: R4 real polling preserves popup and marker keyboard focus.');
+
+    // R2: real create commits, its confirmation is lost, and the following read also fails.
     walkthroughStart=Date.now();
     const createBodies=[];
-    let loseConfirmation=true;
+    let loseConfirmation=true, failCreationRefresh=false, createHeaders;
+    await staff.route('**/rest/v1/rpc/get_demo_settings',route=>failCreationRefresh?route.abort('failed'):route.continue());
     await staff.route('**/rest/v1/rpc/create_request',async route=>{
       createBodies.push(route.request().postDataJSON());
-      if(loseConfirmation) { loseConfirmation=false; const result=await route.fetch(); assert.ok(result.ok()); await route.abort('failed'); }
+      createHeaders=await route.request().allHeaders();
+      if(loseConfirmation) { loseConfirmation=false; const result=await route.fetch(); assert.ok(result.ok()); failCreationRefresh=true; await route.abort('failed'); }
       else await route.continue();
     });
     await staff.getByRole('button',{name:'Create request',exact:true}).click({clickCount:2});
-    await expect(staff.getByRole('alert')).toContainText('could not be confirmed');
+    await expect(staff.getByRole('heading',{name:'Workspace unavailable'})).toBeVisible();
+    await expect(staff.getByLabel('Units needed')).toHaveCount(0);
+    failCreationRefresh=false;
+    await staff.getByRole('button',{name:'Try again',exact:true}).click();
     await expect(staff.getByLabel('Units needed')).toBeDisabled();
+    await expect(staff.getByLabel('Units needed')).toHaveValue('2');
     await staff.getByRole('button',{name:'Retry same request',exact:true}).click();
     await staff.waitForURL('**/?view=request&id=*');
     await waitRadius(3);
     assert.equal(createBodies.length,2,'duplicate submission suppressed');
     assert.deepEqual(createBodies[0],createBodies[1],'unknown-result retry retains exact request payload/key');
     await staff.unroute('**/rest/v1/rpc/create_request');
+    await staff.unroute('**/rest/v1/rpc/get_demo_settings');
+    const created=await staff.request.post(input.url+'/rest/v1/rpc/get_coordinator_snapshot',{headers:{apikey:createHeaders.apikey,authorization:createHeaders.authorization},data:{}});
+    assert.ok(created.ok());assert.equal((await created.json()).length,1,'R2 retry created exactly one real request');
+    console.log('PASS: R2 committed create plus failed refresh retains payload/key and creates one request.');
     await expect(count(staff,'Active volunteers')).toHaveText('0 / 2');
     await expect(count(staff,'Simulated units collected')).toHaveText('0 / 2');
     await expect(staff.getByRole('heading',{name:'No responses yet'})).toBeVisible();
@@ -215,8 +236,33 @@ fs.mkdirSync(screenshots, { recursive: true });
     await donor.getByRole('button',{name:'Accept request',exact:true}).click();
     await donor.getByRole('button',{name:'Withdraw acceptance',exact:true}).click();
     await expect(donor.locator('.donor-alert .badge')).toContainText('Withdrawn');
+    // R3: hold the post-write read, then supersede it with a focus refresh.
+    const availabilityBodies=[];let holdInbox=false, releaseInbox;
+    await donor.route('**/rest/v1/rpc/set_availability',async route=>{availabilityBodies.push(route.request().postDataJSON());await route.continue();});
+    await donor.route('**/rest/v1/rpc/get_my_inbox',async route=>{
+      if(holdInbox) await new Promise(resolve=>{const previous=releaseInbox;releaseInbox=()=>{previous?.();resolve();};});
+      try{await route.continue();}catch{} // Superseded browser reads are intentionally aborted.
+    });
+    holdInbox=true;
+    await donor.getByLabel('Opt in to simulated alerts').click();
+    await expect.poll(()=>Boolean(releaseInbox)).toBe(true);
+    await expect(donor.getByLabel('Available to volunteer')).toBeDisabled();
+    await expect(donor.getByLabel('Opt in to simulated alerts')).toBeDisabled();
+    const firstRelease=releaseInbox;
+    await donor.evaluate(()=>window.dispatchEvent(new Event('focus')));
+    await expect.poll(()=>releaseInbox!==firstRelease).toBe(true);
+    await expect(donor.getByLabel('Available to volunteer')).toBeDisabled();
+    holdInbox=false;releaseInbox();
+    await expect(donor.getByLabel('Opt in to simulated alerts')).not.toBeChecked();
     await donor.getByLabel('Available to volunteer').click();
     await expect(donor.getByLabel('Available to volunteer')).not.toBeChecked();
+    await expect(donor.getByLabel('Opt in to simulated alerts')).not.toBeChecked();
+    assert.deepEqual(availabilityBodies.map(b=>[b.p_available,b.p_opted_in]),[[true,false],[false,false]]);
+    await donor.unroute('**/rest/v1/rpc/get_my_inbox');
+    await donor.unroute('**/rest/v1/rpc/set_availability');
+    await donor.getByLabel('Opt in to simulated alerts').click();
+    await expect(donor.getByLabel('Opt in to simulated alerts')).toBeChecked();
+    console.log('PASS: R3 delayed/superseded reads keep controls locked and consecutive changes preserve opt-out.');
     await donor.getByLabel('Available to volunteer').click();
     await expect(donor.getByLabel('Available to volunteer')).toBeChecked();
     await donor.goto(TARGET_URL+'/?view=coordinator');

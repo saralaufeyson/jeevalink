@@ -1,6 +1,6 @@
 # JeevaLink — release-readiness review
 
-**Assessment: request changes before release approval.** Three Medium defects block release against the approved privacy, retry and availability requirements; one Low defect affects map interaction. No Critical or High defect was confirmed. M7/Test remains human-approved; these are additional Review findings, not rewritten M7 results. No fixes were implemented.
+**Current assessment: R1–R4 corrected; focused local verification passed (2026-12-20).** Ready for human acceptance of these corrections. R5–R7 remain pending for Document and Ship; hosted release is not yet verified or authorized. The original review found three Medium defects and one Low defect, with no Critical/High defect confirmed. M7/Test approval and its historical results are preserved.
 
 Reviewed baseline: `0eb8f3f17a404320d4fbba71a5b784444ea29c45` (`test: verify JeevaLink workflows and reproducible demonstration`). Review started 2026-12-13 and resumed/completed 2026-12-20. Working tree was clean before documentation changes. Feature scope remains frozen.
 
@@ -12,7 +12,9 @@ Used the code-review skill's checklist, primary-agent source inspection and two 
 
 Severity expresses impact; blocking status separately reflects the approved prototype requirements. Findings are source-confirmed unless an additional fixture reproduction is stated.
 
-## Confirmed defects
+## Findings at the reviewed baseline
+
+The descriptions and blocking statuses below record the original findings. All four are now corrected as detailed in the correction record at the end.
 
 ### R1 — Medium: raw activity reads reveal a private restriction reason
 
@@ -77,8 +79,28 @@ Platform references checked on 2026-12-20: Supabase documents explicit definer o
 - **Credential/public-repository check:** read-only `git rev-list --objects --all` / `git cat-file` scan covered 10 reachable commits, 163 text blobs and seven existing build text assets. No high-signal private-key, secret-key, GitHub-token, JWT or credential-URL matches; no tracked environment/credential filenames beyond the empty template. Five literal-assignment matches were inspected and were deliberately invalid passwords or nonfunctional presentation tokens. Visually inspected all 17 current PNG evidence files; no visible credentials found. Ignored operator secrets were not printed.
 - **Focused browser verification:** inline Node/Playwright harness, loopback Vite `5198`, intercepted fictional API `59998`, tile requests blocked; captured exit 0 confirming R2–R4. Browser/server closed in cleanup. Fixture tests do not replace M7's separately recorded real-session results. One earlier attempt had no captured completion result and is not credited.
 
-## Limits and decision
+## Initial review limits and decision
 
 No full M7 rerun, new database/auth/concurrency execution, hosted configuration, deployment, container-image vulnerability scan, formal accessibility audit or cross-browser certification was performed. Credential scanning was heuristic and limited to reachable text history/current build plus current screenshots; it does not certify unreferenced objects, previous binary versions or external release assets. Existing [M7 results](test-report.md) retain their original environment and scope.
 
 Approve minimal corrections for R1–R3 before release acceptance; decide whether to include R4 at the same time. Reverify the affected direct-read and frontend failure paths after approved fixes. Preserve M7's successful broader evidence; do not claim complete security or release readiness from it alone. Review report complete; fixes and later lifecycle stages await human authorization.
+
+
+## Approved correction record — 2026-12-20
+
+Human approved minimal R1–R4 fixes; no unrelated refactor, dependency or feature was introduced. Implementation started from `faa209ba61110d5da6a75b8cf39377e1daf3b30e` (the committed Review report). Existing migrations were preserved.
+
+| Finding | Correction | Focused regression and actual result |
+| --- | --- | --- |
+| R1 — resolved locally | New `supabase/migrations/20261220000100_private_audit.sql` revokes direct audit SELECT. Existing owner-authorized sanitized RPC remains unchanged. | `003_read_security.sql` checks audit/table-column grants. `tests/auth.test.mjs` creates a real restriction event through the processor, asserts it exists in the database, denies raw reads for coordinator/donor/other/unprovisioned/anonymous sessions and verifies safe owner activity still returns. **Passed.** |
+| R2 — resolved locally | Pending creation payload/key moved to the authenticated Workspace ref, above transient read-error unmounts; form values restore from it. Confirmed completion clears it; logout removes Workspace; new generation clears old attempts. | `tests/browser.cjs` lets a real create commit, drops its confirmation and fails the following settings read, then recovers/retries. Exact payload/key equality and exactly one actual request asserted. **Passed.** |
+| R3 — resolved locally | `useActions` retains the mutation lock until `useSnapshot` finishes authoritative reconciliation. If focus replaces the read, its promise waits for the replacement. Visible five-second polling and unmount cleanup remain; explicit post-write reads can complete while hidden. | Browser holds the real post-opt-out inbox read, replaces it with focus refresh and checks controls stay disabled. After release, changing availability submits `(false,false)`, preserving opt-out; actual rendered values agree. **Passed.** |
+| R4 — resolved locally | Map layers compare facility/selection/wave values before clearing/recreating markers; unchanged polls retain DOM and popup/focus state. | Browser observes a real facilities poll, checks the original marker remains connected, focused and its popup remains visible. **Passed.** |
+
+**Executed commands:** `node --check tests/browser.cjs`, `node --check tests/auth.test.mjs`, `npm.cmd run typecheck`, `npm.cmd run test:ui -- --confirm-disposable`, then `npm.cmd run build` (includes strict app/node typecheck). All exited **0**. `git diff --check` also passed.
+
+The UI command used isolated project `jeevalink_m6_test_18b0536fdc63`, pinned CLI 3.5.0 and existing local Docker/Playwright tooling. It replayed current migrations/seed and passed schema/fixture constraints, least-privilege SQL checks, independent real Auth/API authorization, the new regressions and the existing complete browser fulfilment/reset flow, failed writes, decline/withdrawal, stale generation, polling/logout cleanup, desktop/mobile controls and map failure checks. These are **real local sessions**, with deliberate network interception for failure cases. No fixture-only result substitutes for these checks. No assertion failure or mandatory skip occurred in this correction run.
+
+Final build: **83 modules**, entry **461.47 kB / 132.60 kB gzip**, no build warning. The runner removed its own stack; subsequent inspection found no matching containers and no `m6-browser-input.local.json`. Existing screenshots were regenerated only under ignored `test-results/screenshots/integration/`; historical evidence images were not replaced.
+
+**Remaining limits:** pending request data is in-memory within the authenticated workspace, not a durable draft across full page reload/browser closure. Verification remains local Chromium; no new exhaustive M7, unattended-Cron/race benchmark, hosted, clinical or formal accessibility certification is claimed. SQL lifecycle/scheduler business logic is unchanged. R5–R7 remain pending exactly as above. No deployment or later lifecycle stage started. Human acceptance of these corrections is the next decision.

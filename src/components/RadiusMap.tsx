@@ -7,6 +7,7 @@ export default function RadiusMap({ facilities, selected, wave }: { facilities: 
   const map = useRef<L.Map | null>(null)
   const layer = useRef<L.LayerGroup | null>(null)
   const view = useRef('')
+  const renderedLayers = useRef('')
   const [failed, setFailed] = useState(false)
   useEffect(() => {
     if (!node.current) return
@@ -19,10 +20,12 @@ export default function RadiusMap({ facilities, selected, wave }: { facilities: 
     layer.current = L.layerGroup().addTo(instance)
     const resize = new ResizeObserver(() => instance.invalidateSize())
     resize.observe(node.current)
-    return () => { resize.disconnect(); instance.remove(); map.current = null; layer.current = null; view.current = '' }
+    return () => { resize.disconnect(); instance.remove(); map.current = null; layer.current = null; view.current = ''; renderedLayers.current = '' }
   }, [])
   useEffect(() => {
     if (!map.current || !layer.current) return
+    const nextLayers = JSON.stringify([facilities, selected, wave])
+    if (renderedLayers.current === nextLayers) return
     layer.current.clearLayers()
     const focus = facilities.find(f => f.id === selected) ?? facilities[0]
     for (const facility of facilities) {
@@ -39,6 +42,7 @@ export default function RadiusMap({ facilities, selected, wave }: { facilities: 
       map.current.fitBounds(L.latLng(focus.lat, focus.lon).toBounds(wave ? 22000 : 12000), { padding: [20,20], animate: false })
       view.current = nextView
     }
+    renderedLayers.current = nextLayers
   }, [facilities, selected, wave])
   return <section className="map-card" aria-label="Facility search map"><div className="card-heading"><div><p className="eyebrow">Fictional facility anchors</p><h2>{wave ? 'Current search: ' + [3,5,10][wave - 1] + ' km' : 'Select a facility to begin'}</h2></div><span className="quiet-badge">No donor locations</span></div>
     <div ref={node} className="radius-map" aria-label="Interactive facility map. Arrow keys pan; plus and minus zoom." />

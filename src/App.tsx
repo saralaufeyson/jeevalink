@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
+import type { PendingCreation } from './components/RequestForm'
 import AppShell from './components/AppShell'
 import type { Screen } from './components/AppShell'
 import ConfigurationNotice from './components/ConfigurationNotice'
@@ -16,10 +17,15 @@ function Workspace({ screen, role }: { screen: Screen; role: Role }) {
   const requestId = screen === 'request' ? new URLSearchParams(window.location.search).get('id') ?? undefined : undefined
   const { data, error, refresh } = useSnapshot(role, requestId)
   const actions = useActions(refresh)
+  // Survives transient snapshot errors; Workspace itself is removed on logout.
+  const pendingCreation = useRef<PendingCreation | null>(null)
+  useEffect(() => {
+    if (data && pendingCreation.current?.p_generation !== data.settings.generation) pendingCreation.current = null
+  }, [data])
   return <>{actions.error && <div className="error-panel" role="alert">{actions.error}<button className="button secondary" onClick={refresh}>Refresh workspace</button></div>}
     {error ? <section className="card empty-state"><h1>Workspace unavailable</h1><p role="alert">{error}</p><button className="button secondary" onClick={refresh}>Try again</button><a className="text-link" href={'?view=' + role}>Back to workspace</a></section> : !data ? <section className="card empty-state"><p role="status">Loading authorized workspace…</p></section> : <Suspense fallback={<p role="status">Loading workspace…</p>}><div key={data.settings.generation}>
       {role === 'donor' && data.inbox ? <><p className="workspace-state">{data.settings.mode === 'manual' ? 'Manual' : 'Live'} demo · {time(data.settings.business_now)}</p><Donor inbox={data.inbox} settings={data.settings} actions={actions} /></> : <>
-        {screen === 'request' ? <RequestDetail data={data} actions={actions} /> : <Coordinator data={data} actions={actions} />}
+        {screen === 'request' ? <RequestDetail data={data} actions={actions} /> : <Coordinator data={data} actions={actions} pendingCreation={pendingCreation} />}
       </>}
     </div></Suspense>}
   </>
