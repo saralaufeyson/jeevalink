@@ -1,6 +1,6 @@
 # Local database foundation (M2)
 
-These migrations implement storage, integrity constraints and synthetic fixtures. They expose no browser read/write endpoint. Authentication/read policies, the production matching/lifecycle functions and Cron belong to later milestones. Acceptance, screening and simulated collection remain separate fields.
+This page documents the historical M2 database foundation. Later versioned migrations add Auth/read policies, matching/lifecycle functions, private audit protection and Cron. For current setup and acceptance testing, use the [README](../README.md) and [test report](../docs/test-report.md). Acceptance, screening and simulated collection remain separate fields.
 
 ## Tooling and verification
 

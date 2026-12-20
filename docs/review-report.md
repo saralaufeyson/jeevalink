@@ -1,6 +1,6 @@
 # JeevaLink — release-readiness review
 
-**Current assessment: R1–R4 corrected; focused local verification passed (2026-12-20).** Ready for human acceptance of these corrections. R5–R7 remain pending for Document and Ship; hosted release is not yet verified or authorized. The original review found three Medium defects and one Low defect, with no Critical/High defect confirmed. M7/Test approval and its historical results are preserved.
+**Current assessment: R1–R4 corrected; focused local verification passed (2026-12-20).** Human accepted R1–R4 and closed Review. R7 packaging/documentation is addressed in Document; R5 and R6 remain Ship gates. Hosted release is not yet verified or authorized. The original review found three Medium defects and one Low defect, with no Critical/High defect confirmed. M7/Test approval and its historical results are preserved.
 
 Reviewed baseline: `0eb8f3f17a404320d4fbba71a5b784444ea29c45` (`test: verify JeevaLink workflows and reproducible demonstration`). Review started 2026-12-13 and resumed/completed 2026-12-20. Working tree was clean before documentation changes. Feature scope remains frozen.
 
@@ -104,3 +104,7 @@ The UI command used isolated project `jeevalink_m6_test_18b0536fdc63`, pinned CL
 Final build: **83 modules**, entry **461.47 kB / 132.60 kB gzip**, no build warning. The runner removed its own stack; subsequent inspection found no matching containers and no `m6-browser-input.local.json`. Existing screenshots were regenerated only under ignored `test-results/screenshots/integration/`; historical evidence images were not replaced.
 
 **Remaining limits:** pending request data is in-memory within the authenticated workspace, not a durable draft across full page reload/browser closure. Verification remains local Chromium; no new exhaustive M7, unattended-Cron/race benchmark, hosted, clinical or formal accessibility certification is claimed. SQL lifecycle/scheduler business logic is unchanged. R5–R7 remain pending exactly as above. No deployment or later lifecycle stage started. Human acceptance of these corrections is the next decision.
+
+## Document-stage R7 resolution (2026-12-20)
+
+The operator approved the R1–R4 corrections and closed Review. The build now copies the versioned third-party notice inventory to dist/THIRD_PARTY_NOTICES.md after Vite succeeds; the generator's M1-only wording and the README's historical external-harness instructions were removed. The local setup pages now point to the current acceptance path while retaining milestone history. See the Document session record for actual build, notice-integrity and link-check results. This resolves R7 for a local release artifact; distribution of the notices on a future hosted site remains a Ship checklist item. R5 shared-reset access and R6 hosted configuration/behavior remain unverified release gates.

@@ -1,70 +1,83 @@
 # JeevaLink
 
-Emergency blood donor coordination — hackathon prototype using synthetic donors and simulated dispatch. Not for clinical or emergency use.
+JeevaLink is a hackathon prototype for coordinating emergency blood donor volunteers. A coordinator creates a request at a fictional facility; the system expands its search in timed 3 → 5 → 10 km waves, while donors can respond from a mobile-friendly inbox. All donors, facilities, alerts, screening and collections are **synthetic simulations**. This is not a clinical service and must not be used for real emergencies.
 
-## Current status — Test, M7
+## The problem and the prototype
 
-Build through M6 is approved and closed; feature scope is frozen. M7 verification is recorded in [the test report](docs/test-report.md). M6 connects coordinator request creation, Leaflet facility/radius maps, donor participation, separate simulated staff screening/collection, clock and confirmed reset to the existing authorized database APIs. All 500 donors remain fictional; acceptance never implies medical eligibility or collection. Actual verification outcomes are recorded in the session log.
+Urgent requests need a clear way to find nearby *potential* volunteers and track their responses without exposing donor locations. JeevaLink demonstrates that workflow end to end: deterministic matching, automatic recovery if a volunteer cannot proceed, staff-recorded screening, and a distinct simulated collection step. A donor's acceptance never establishes medical eligibility, compatibility or collected blood.
 
-## Run locally
+The prototype has coordinator-owned requests, donor availability/opt-in, accept/decline/withdraw actions, a map-first facility/radius view, a minimal activity timeline, five-second read polling, minute-based unattended scheduling, and a manual demo clock. It uses exactly 500 fictional donor profiles and three fictional facilities. No external messages are sent.
 
-Verified with Node **22.14.0** and npm **9.4.2** on Windows. Use Node 22.14+ compatible with the pinned dependencies.
+## Architecture
 
-```sh
-npm ci
-npm run dev
+React, TypeScript and Vite provide one static client. Supabase Auth, Postgres, RLS and narrow transactional RPCs enforce roles, ownership, matching and lifecycle rules. Supabase Cron calls the existing private processor once per minute in live mode. Leaflet displays fictional facilities and search rings on attributed OpenStreetMap tiles; donor coordinates remain private.
+
+```mermaid
+flowchart LR
+  C[Coordinator browser] --> UI[React + TypeScript + Vite]
+  D[Donor browser] --> UI
+  UI --> AUTH[Supabase Auth]
+  UI --> READ[Sanitized read RPCs]
+  UI --> MUT[Authorized mutation RPCs]
+  READ --> DB[(Postgres: public + private schemas)]
+  MUT --> DB
+  CRON[Supabase Cron: minute tick] --> ENG[Private lifecycle processor]
+  ENG --> DB
+  UI --> MAP[Leaflet + OSM tiles]
 ```
 
-Open **http://127.0.0.1:5173/**. The development server binds to the loopback interface. Screens use `?view=coordinator`, `?view=donor`, `?view=request` and `?view=access`; access is restricted by the database role assigned to the signed-in account. An unknown view returns the authorized home screen.
+The database is authoritative for time, distance, status, reservations, idempotency and counts. Browser polling refreshes the display; it does not advance live dispatch. Roles are provisioned by an operator, with no public signup or client-selected role. See the approved [design](docs/design.md) and [implementation plan](docs/implementation-plan.md).
 
-Without configuration, the app shows a clear setup state and disables sign-in. Follow [local Auth setup](docs/local-auth.md) to provision fictional accounts and set the two public variables in ignored `.env.local`. Never put a secret/service-role key in a `VITE_` variable. Configuration alone does not grant a role; profiles and donor mappings are provisioned by the operator.
+## Dispatch and deterministic demo
 
-```sh
-npm run typecheck
-npm run build
-npm run preview
-npm run licenses:generate
-```
+For the default F1/O-negative two-unit request, ordinary eligibility predicates yield zero qualifying donors at 3 km, designated donors A and B at 5 km, and A/B/C at 10 km. The other 497 synthetic donors cannot interfere with this scenario. Reset restores the same fixtures and preserves provisioned account mappings.
 
-`build` includes typechecking and generates ignored `dist/`; `preview` serves that build at **http://127.0.0.1:4173/**. `licenses:generate` reads installed package manifests/license texts and regenerates [third-party notices](THIRD_PARTY_NOTICES.md), without another dependency. Runtime and dev dependencies are pinned in package.json/package-lock.json. Supabase JS supports authentication and authorized reads. Leaflet displays public fictional facility anchors and search rings using attributed OpenStreetMap tiles. Donor coordinates are never exposed. Coordinator screens are loaded separately from the donor interface.
+1. In a dedicated synthetic demo, reset into **Manual** mode and create the F1/O-negative request with volunteer target two.
+2. The initial 3 km search finds no eligible donor. Advance the demo clock 60 seconds: the 5 km wave alerts A and B.
+3. A and B accept. Recruitment pauses at two volunteers; advancing time while paused does not send a 10 km wave.
+4. Record A's simulated screening failure (or have A withdraw). Recruitment resumes. Advance 60 seconds: the 10 km wave alerts C without duplicate A/B alerts.
+5. C accepts. Staff record B and C screening passes, then record one simulated collected unit from each. The request becomes fulfilled only after two units are recorded separately from acceptance.
+6. Reset to reproduce the initial scenario.
 
-Local verification and screenshot references are recorded in [the session log](docs/evidence/session-log.md). M3 verification uses disposable local Supabase; no hosted setup has been performed.
-## Original starter guidance (historical)
-Open this folder in your editor with Codex. Read AGENTS.md and docs/requirements.md. Run the Stage 1 prompt below. Do not implement the app yet.
+Live mode follows the same database lifecycle but Cron ticks once per minute; delayed execution processes at most one next wave per request. There is no real donor contact or transport dispatch. See the [2–3 minute walkthrough](docs/demo-script.md).
 
-## Stage 1 prompt
-Read AGENTS.md and docs/requirements.md. Work only on Understand. Critically review the problem, proposed MVP, assumptions, privacy and safety boundaries, and acceptance scenarios. If browsing is available, find credible public sources about emergency blood availability and existing donor coordination in India; cite source URLs and distinguish verified facts from assumptions. If browsing is unavailable, list research gaps instead of fabricating sources. Produce docs/understand.md with a concise problem statement, user journeys, validated or unvalidated assumptions, scope, measurable prototype success criteria and unresolved decisions. Do not write application code or install dependencies. Report the files changed and recommend the next stage. Use docs/evidence/README.md to prepare a truthful session record; ask me to fill in any model or reasoning settings you cannot verify.
+## Screenshots
 
-## Original starter status (historical)
-Planning only. No application, database, deployment, tests or actual Codex sessions exist yet.
+The [fulfilled coordinator request](docs/evidence/m7/fulfilled-request.png) and [donor inbox](docs/evidence/m7/donor-inbox.png) are from M7 real local sessions. [Active search](docs/evidence/screenshots/m6/active-search.png) and [paused request](docs/evidence/screenshots/m6/paused-request.png) are earlier M6 browser evidence; [revised coordinator views](docs/evidence/screenshots/m6-revisions/README.md) document later presentation corrections. Historical captures are labeled by stage and are not a hosted demonstration.
 
-## M2 database foundation
+![Real local coordinator fulfilled request](docs/evidence/m7/fulfilled-request.png)
 
-Versioned schema migrations and deterministic synthetic fixtures are under [supabase](supabase/README.md). Run `npm run seed:check`; for isolated local SQL verification on Windows, run `npm.cmd run test:db -- --confirm-disposable` with Docker running. The test runner creates its own temporary Supabase project and never accepts a hosted database target. This milestone adds no working backend UI or authentication.
+![Real local donor inbox](docs/evidence/m7/donor-inbox.png)
 
-## M3 local authentication
+## Run and test locally
 
-See [local Auth setup and security verification](docs/local-auth.md) for provisioned account mapping and `npm.cmd run test:auth -- --confirm-disposable`. The app supports real sign-in/sign-out and authorized reads; request and donor response actions remain disabled. Hosted setup requires separate authorization.
+Prerequisites: Node 22.14+ and npm; Docker Desktop with Linux containers for local Supabase/integration tests. First-time dependency, CLI image and Chromium downloads require network access. A host psql installation and hosted Supabase project are unnecessary for disposable acceptance tests.
 
-## M4 transactional lifecycle
+    npm ci
+    npm run test:browser:install
+    npm run test:acceptance -- --confirm-disposable
 
-See [local lifecycle setup and verification](docs/local-lifecycle.md). Run `npm.cmd run test:lifecycle -- --confirm-disposable` for production matching, manual-clock scenarios and real-session security checks; it includes generated types, build/typecheck and earlier SQL/Auth regression. Reset requires explicit private operator opt-in in a dedicated synthetic demo. No Cron, hosted setup or final UI controls are included.
-## M5 unattended scheduling
+The acceptance runner creates a randomly named disposable local stack, replays migrations/seed, provisions fictional accounts, runs database/Auth/lifecycle/Cron/concurrency/browser checks and removes only its own stack. It refuses a hosted target. See the [test report](docs/test-report.md) for executed results, prerequisites and focused commands. The recorded M7 run passed with zero mandatory skips; that is local evidence, not hosted validation.
 
-See [local scheduler setup and verification](docs/local-scheduler.md). Run `npm.cmd run test:scheduler -- --confirm-disposable` for M2–M4 regressions, concurrent real-token races and observed minute-based Cron progression. Job setup is a separate operator-only SQL script; applying the migration alone does not enable a job. No hosted setup or M6 UI is included. Actual verification results are recorded in the session log.
+For an interactive local demo, follow [account provisioning](docs/local-auth.md), [demo reset setup](docs/local-lifecycle.md) and optionally [live scheduler setup](docs/local-scheduler.md) on a **dedicated synthetic local project**. Copy [.env.example](.env.example) to ignored .env.local and set only the local Supabase URL and public publishable key. Provision one coordinator and donor A/B/C Auth accounts and bind their mappings with the operator script. Enable private demo reset only in that project. Then run:
 
-## M6 end-to-end interface
+    npm run dev
 
-See [the local interface walkthrough](docs/local-interface.md) for the two-session deterministic demo and focused browser verification. Start with `npm run dev` after local Auth/database setup. The M6 runner uses the installed Playwright skill and its external temporary browser script; no new project dependency is required. No hosted setup, deployment or M7 acceptance work is included.
+Open http://127.0.0.1:5173/ in independent coordinator and donor browser sessions. Without public configuration, the app displays a setup state; it does not fabricate backend data. [Interface instructions](docs/local-interface.md) cover the full walkthrough. Never put a secret/service-role key in Vite variables, screenshots, logs or Git.
 
-## Reproducible acceptance tests
+For a production artifact:
 
-Requires Node 22.14+, npm, Docker with Linux containers and network access for first-time images/browser downloads.
+    npm run build
+    npm run preview
 
-```sh
-npm ci
-npm run test:browser:install
-npm run test:acceptance -- --confirm-disposable
-```
+The build includes strict TypeScript checks and copies [third-party notices](THIRD_PARTY_NOTICES.md) into dist/THIRD_PARTY_NOTICES.md. Regenerate notices from installed lockfile packages with npm run licenses:generate when dependencies change. The preview is local only.
 
-The command creates and removes only its own local Supabase test project; no hosted credentials or service configuration are needed. See [commands, results and limits](docs/test-report.md).
+## Privacy, safety and limits
+
+Private donor coordinates and restriction flags are excluded from coordinator snapshots, donor inboxes and map data. Database RLS, grants and RPC ownership checks restrict access; an audit table is not directly readable by browser roles. Acceptance, screening and collection remain separate guarded states. A persistent simulation notice remains visible.
+
+This is synthetic-only, not clinically validated, and provides no blood-bank inventory, compatibility decision, real notifications, route/ETA or emergency response service. M7 used local Chromium and local Supabase; hosted configuration, live-domain behavior and formal accessibility certification remain unverified. OpenStreetMap tiles need network access and attribution; vector rings and textual status remain usable when tiles fail. A provisioned coordinator can reset the **whole shared demo**, so coordinator credentials must remain privately controlled in a dedicated synthetic project. See the [review report](docs/review-report.md) and [hosted deployment checklist](docs/deployment-checklist.md) for remaining release gates.
+
+## Evidence and license
+
+The [Codex usage summary](docs/evidence/codex-summary.md), [chronological session log](docs/evidence/session-log.md), [test report](docs/test-report.md) and [review report](docs/review-report.md) distinguish observed results from assumptions. [Third-party notices](THIRD_PARTY_NOTICES.md) accompany the production artifact. The repository's Git history records each approved implementation milestone; no Ship or Automate stage is claimed.

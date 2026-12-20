@@ -1,8 +1,8 @@
 # Third-party notices
 
-Generated for JeevaLink M1 on 5 December 2026 from the exact installed npm packages and their shipped license/notice files. Root versions are pinned in package.json; the dependency tree is pinned in package-lock.json. No license-checking package was installed.
+Generated for JeevaLink from the exact installed npm packages and their shipped license/notice files. Root versions are pinned in package.json; the dependency tree is pinned in package-lock.json. No license-checking package was installed.
 
-React, Supabase JS and Leaflet are the approved runtime packages (React DOM renders React). Supabase JS and Leaflet are installed for the approved stack but not initialized or bundled into the M1 shell. TypeScript and Vite/plugin/types are development tooling.
+React, Supabase JS and Leaflet are the approved runtime packages (React DOM renders React). Supabase JS and Leaflet support the authenticated application and facility/radius map. TypeScript and Vite/plugin/types are development tooling.
 
 ## Direct dependencies
 
@@ -21,7 +21,7 @@ React, Supabase JS and Leaflet are the approved runtime packages (React DOM rend
 | typescript | 5.9.3 | Apache-2.0 | Development dependency |
 | vite | 8.4.1 | MIT | Development dependency |
 
-License/notice texts supplied by installed packages (including MIT, BSD, Apache-2.0, ISC, MPL-2.0 and 0BSD) are reproduced below, including notices shipped inside build-tool distributions. These licenses permit reuse subject to their terms; preserve notices when distributing dependencies/build artifacts. Hosted service and map tile terms are separate. No third-party map tiles or data are fetched in M1: the map-like illustration is original project SVG.
+License/notice texts supplied by installed packages (including MIT, BSD, Apache-2.0, ISC, MPL-2.0 and 0BSD) are reproduced below, including notices shipped inside build-tool distributions. These licenses permit reuse subject to their terms; preserve notices when distributing dependencies/build artifacts. Hosted service and map tile terms are separate. OpenStreetMap tiles are fetched at runtime under separate usage terms and are not included in this build.
 
 The following inventory covers installed packages on this Windows environment. Platform-specific optional packages that are not installed are not redistributed here. If rebuilding on another platform or changing the lockfile, refresh notices from that installation. The evidence log records actual installation/verification commands.
 

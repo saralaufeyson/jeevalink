@@ -1,6 +1,6 @@
 # Local authentication and account mapping (M3)
 
-M3 adds real password sign-in, operator-managed roles and read-only workspace data. Request/response/screening/collection actions remain unavailable until their approved milestones. Use fictional accounts only; never invite/email real donors.
+This page explains operator-provisioned local Auth accounts and role mapping. The current application includes the approved coordinator/donor mutation workflows. Use fictional accounts only; never invite/email real donors. For the current end-to-end procedure, start with the [README](../README.md) and [interface walkthrough](local-interface.md).
 
 ## Local setup
 

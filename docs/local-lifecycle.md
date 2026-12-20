@@ -1,6 +1,6 @@
 # M4 lifecycle and local verification
 
-M3 is approved. M4 adds database mutations and typed wrappers; the existing frontend remains read-only until M6. All notifications, screening and collection are simulations.
+This page documents the approved lifecycle RPC contract and dedicated local demo setup. The current frontend uses these mutations. All notifications, screening and collection are simulations. See the [README](../README.md) for current end-to-end setup.
 
 ## Run the checks
 

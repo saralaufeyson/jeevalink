@@ -1,0 +1,15 @@
+# Hosted deployment checklist — future Ship stage
+
+**Status:** Prepared during Document. No hosted project was configured and nothing was deployed. An operator must authorize and execute Ship. Use only a dedicated synthetic project and fictional accounts.
+
+- [ ] Confirm organizer submission requirements, intended hosting provider/domain and access policy. Keep coordinator credentials privately operator/judge-controlled; a coordinator can reset the whole shared demo (review R5). Do not publish a shared coordinator login or real donor details.
+- [ ] Provision a fresh Supabase project dedicated to synthetic data. Verify public signup and anonymous sign-ins are disabled, only the intended public API schema is exposed, and the browser receives only a publishable key. Never place secret/service-role credentials in Vite environment variables or Git.
+- [ ] Review migration ownership and grants on the target, then apply the ordered versioned migrations and generated synthetic seed. Validate 500 donors, three fictional facilities, A/B/C ring behavior, RLS, private audit access and sanitized reads. Do not use destructive test/reset tooling on an existing hosted database.
+- [ ] Create confirmed fictional coordinator and A/B/C Auth accounts through trusted administration; bind UUIDs with the parameterized mapping script. Verify unauthorized, donor and coordinator boundaries using separate real sessions. Store demo credentials privately.
+- [ ] Enable the private demo-reset flag only for this dedicated synthetic project if an operator-supervised reset is needed. Verify explicit reset confirmation, generation rotation and account mapping preservation. Decide whether public visitors receive a read-only demonstration or privately supervised access.
+- [ ] Apply the named scheduler setup script as the proper database owner. Confirm exactly one active minute job, actual browser-closed 3 → 5 → 10 km progression, last-success timestamp, stalled indicator and manual-mode isolation. Check the hosted platform's current Cron/extension availability and resource limits before relying on it (review R6).
+- [ ] Configure only the public Supabase URL and publishable key for the static build; verify Auth site URL/redirect settings and relative asset paths on the chosen host. Run npm ci and npm run build, then confirm dist/THIRD_PARTY_NOTICES.md is distributed alongside index.html (review R7).
+- [ ] Exercise the complete synthetic coordinator/A/B/C workflow on the hosted domain, including failed writes, logout cleanup, map tile failure, mobile layout, keyboard focus, privacy in network responses and a fresh reset. Keep OpenStreetMap attribution and comply with its tile usage terms.
+- [ ] Inspect public repository/build/screenshot/log material for credentials and private data. Record exact hosted verification results, known limits, URL, commit and human go/no-go decision before submission.
+
+The [local test report](test-report.md) and [review report](review-report.md) establish local evidence and unresolved hosted risks; they do not substitute for these checks.

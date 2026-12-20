@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
-    "build": "npm run typecheck && vite build",
+    "build": "npm run typecheck && vite build && node scripts/package-notices.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "licenses:generate": "node scripts/generate-notices.mjs",
     "seed:generate": "node scripts/generate-seed.mjs",
