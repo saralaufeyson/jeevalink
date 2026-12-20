@@ -7,7 +7,7 @@ JeevaLink is a **supervised synthetic demonstration**, not an emergency or clini
 - [x] The [README](../README.md) explains the problem, solution, architecture, workflow, privacy limits, local setup and tests; the [2–3 minute walkthrough](demo-script.md) is ready.
 - [x] Dedicated Supabase Free and Vercel Hobby resources use 500 fictional donors and fictional facilities. Signup is configured off. The persistent simulation notice and separation of acceptance, screening and collection remain visible.
 - [x] Lightweight [CI workflow](../.github/workflows/ci.yml) checks install, strict typecheck/build, deterministic fixtures and local documentation links without hosted credentials or database writes.
-- [ ] Confirm the latest GitHub Actions run passes. A local command pass is separate from GitHub-hosted CI evidence.
+- [x] [GitHub Actions CI run #1](https://github.com/saralaufeyson/jeevalink/actions/runs/50597606804) passed on commit `3c712d2`: locked install, typecheck/build, fixture tests and link validation. Local checks are recorded separately in the session log.
 - [ ] Privately give judges the coordinator and donor A/B/C demo credentials and explain that coordinator reset changes the shared synthetic state. Never put credentials in the submission form, public repo or screenshots.
 - [ ] Submit the live URL, repository URL, short demo walkthrough and evidence links in the organizer's required format. The operator makes this final submission decision.
 

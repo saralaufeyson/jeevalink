@@ -17,7 +17,7 @@ This is a compact index of the [chronological session log](session-log.md), [tes
 | Review / assessment and R1–R4 fixes | GPT-6 Astra, High | Source review with independent agents, targeted browser reproduction, SQL/UI corrections, focused local Auth/browser regression | Findings approved, then corrections approved; Review closed |
 | Document / submission preparation | GPT-6 Sol, Medium | README/evidence consolidation, notice packaging, link/build checks | Approved and closed |
 | Ship / hosted synthetic demo | GPT-6 Sol, Light | Dedicated Supabase Free backend, Vercel Hobby deployment, real hosted sessions, manual/Cron workflow, notice and reset checks | Ship authorized; operator confirmed Free plan; submission decision remains human |
-| Automate | Pending operator confirmation | GitHub Actions install/build/fixture/link checks, manual full acceptance retained | Ship approved; Automate authorized |
+| Automate | Pending operator confirmation | Credential-free CI and submission checklist; [first hosted run passed](https://github.com/saralaufeyson/jeevalink/actions/runs/50597606804) | Ship approved; Automate authorized |
 
 Selection rationales are recorded with their individual prompts in the [session log](session-log.md), including the operator's Review rationale. Stage 1 and Stage 2 records retain any original pending wording as history; later operator confirmations and approvals supersede it. For Document, the operator confirmed GPT-6 Sol with Medium reasoning and explained: “We don't need high reasoning for documentation.” For Ship, the operator confirmed GPT-6 Sol with Light reasoning because this was a shipping and correction session.
 
@@ -40,6 +40,7 @@ The repository records these observed milestone commits (short hashes shown; ins
 | 36382d4 | docs: prepare JeevaLink submission and package notices |
 | 972c091 | docs: record verified JeevaLink deployment and hosted evidence |
 | 84de0cf | docs: record Ship publication verification |
+| 3c712d2 | ci: verify build fixtures and documentation links |
 
 Document commit: `36382d4` (`docs: prepare JeevaLink submission and package notices`). The [M7 recorded output](m7/results.txt) includes actual local acceptance. [Real-session M7 screenshots](m7/README.md) and [earlier M6 screenshots](screenshots/m6/README.md) have distinct provenance. [Hosted Ship screenshots](ship/README.md) and the [deployment checklist](../deployment-checklist.md) record the separate live-domain checks. Neither local nor hosted checks establish clinical or formal accessibility readiness.
 
